@@ -38,12 +38,12 @@ Here is the current development status of the storefront:
 
 ## 🛠️ Tech Stack & Architecture
 
-* **Core Library:** [React 19](https://react.dev/)
-* **Type System:** [TypeScript](https://www.typescriptlang.org/)
-* **Build Tool:** [Vite](https://vitejs.dev/)
-* **Data Fetching & Cache:** [TanStack React Query v5](https://tanstack.com/query/latest)
-* **Routing:** [React Router DOM v7](https://reactrouter.com/)
-* **Styling:** [Tailwind CSS v4](https://tailwindcss.com/) & Vanilla CSS/Sass
+* **Core Library:** [React 19]
+* **Type System:** [TypeScript]
+* **Build Tool:** [Vite]
+* **Data Fetching & Cache:** [TanStack React Query v5]
+* **Routing:** [React Router DOM v7]
+* **Styling:** [Tailwind CSS v4]
 
 ### Folder Structure
 

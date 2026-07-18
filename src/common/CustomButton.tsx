@@ -5,7 +5,7 @@ interface ButtonProps {
   onClick?: (e: React.MouseEvent<HTMLButtonElement>) => void | string;
 }
 
-const CustomButton: React.FC<ButtonProps> = (props) => {
+const CustomButton = (props: ButtonProps) => {
   const { className, type, title, onClick } = props;
   return (
     <div className="custombutton">

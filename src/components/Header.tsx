@@ -3,8 +3,11 @@ import CustomInput from "../common/CustomInput";
 import Container from "../common/Container";
 import cart from "../assets/images/carticon.svg";
 import user from "../assets/images/usericon.svg";
+import useCartStore from "../stores/CartStore";
 
 const Header = () => {
+  const cartItems = useCartStore((state) => state.cart);
+
   return (
     <header className="sticky top-0 z-100 border-b border-(--border) bg-white">
       <div className="bg-black h-9.5 flex justify-center items-center">
@@ -60,9 +63,10 @@ const Header = () => {
             hasPreIcon={true}
           />
         </div>
-        <div className="flex items-center gap-3.5">
-          <span className="w-6 h-6">
-            <img src={cart} alt="Cart" />
+        <div className="flex items-center gap-6">
+          <span className="w-6 h-6 relative flex gap-3">
+            <img className="w-full h-full " src={cart} alt="Cart" />
+            {cartItems > 0 && <span className="absolute w-5 h-5 font-bold flex items-center justify-center -top-2 right-2 bg-red-500 text-white rounded-full">{cartItems}</span>}
           </span>
           <span className="w-6 h-6">
             <img src={user} alt="User" />

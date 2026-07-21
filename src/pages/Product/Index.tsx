@@ -4,7 +4,7 @@ import produc3 from "../../assets/images/product3.png";
 import parentprod from "../../assets/images/parentprod.png";
 import Container from "../../common/Container";
 import StarRating from "../../common/StarRatings";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import CustomButton from "../../common/CustomButton";
 import SingleProdTab from "./SingleProdTab";
 import ColorList from "../../common/ColorList";
@@ -12,7 +12,7 @@ import SizeList from "../../common/SizeList";
 import { useProducts } from "../../hooks/useProducts";
 import ProductCard from "../../common/ProductCard";
 import useCartStore from "../../stores/CartStore";
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 
 const colorsList = [
   {
@@ -48,17 +48,40 @@ const sizeList = [
   },
 ];
 
+interface SingleProductData {
+  id: number,
+  title: string,
+  price: number,
+  category: string,
+  image: string,
+  rating: number,
+  short_description: string
+}
+
 const SingleProduct = () => {
-  const { id } = useParams()
-  const { addToCart, incrementCart, descrementCart, cartProduct } = useCartStore(
+  const { id } = useParams();
+  const navigate = useNavigate();
+  const { addToCart, cartProduct, cartItem } = useCartStore(
     (state) => state,
   );
 
   const { data, isLoading } = useProducts();
   const [selectColor, setSelectColor] = useState<string>("brown");
   const [selectSize, setSelectSize] = useState<string>("small");
-  const [selectedLimit, setSelectedLimit] = useState<number>(0);
+  const [selectedLimit, setSelectedLimit] = useState<number>(1);
   const [productImage, setProductImage] = useState<string>(parentprod);
+  const [singleProduct, setSingleProduct] = useState<SingleProductData | null>(null);
+
+  const { title, image, price, rating, short_description } = singleProduct || {};
+
+  const getSingleProduct = () => {
+    const findProduct = data?.find((items) => Number(items.id) === Number(id));
+    setSingleProduct(findProduct)
+  }
+
+  useEffect(() => {
+    getSingleProduct();
+  }, [id])
 
   const handleColorCHange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setSelectColor(e.target.value);
@@ -69,18 +92,17 @@ const SingleProduct = () => {
   };
 
   const handleImageChange = (imageSrc: string) => {
+    id
     setProductImage(imageSrc);
   };
 
   const handleLimitChange = (type: string) => {
     switch (type) {
       case "increment":
-        setSelectedLimit(selectedLimit + 1);
-        incrementCart();
+        setSelectedLimit((prev) => prev + 1);
         break;
       case "decrement":
-        setSelectedLimit(selectedLimit - 1);
-        descrementCart();
+        setSelectedLimit((prev) => prev - 1);
         break;
       default:
         break;
@@ -91,20 +113,28 @@ const SingleProduct = () => {
 
     cartProduct({
       id: Number(id),
-      title: "One Life Graphic T-shirt",
-      price: 260,
+      title: title,
+      price: price,
       image: productImage,
       count: selectedLimit,
       color: selectColor,
-      size: selectSize
+      size: selectSize,
     })
-    addToCart();
+    addToCart(selectedLimit);
   }
 
   const randomProducts = useMemo(() => {
     if (!data) return [];
     return [...data].sort(() => Math.random() - 0.5).slice(0, 4);
   }, [data]);
+
+  const redirectToCart = () => {
+    navigate("/cart");
+  }
+
+  const checkProductInCart = () => {
+    return cartItem.some((items) => items.id === Number(id))
+  }
 
   return (
     <>
@@ -135,7 +165,7 @@ const SingleProduct = () => {
               </div>
               <div className="flex-1 h-full object-cover w-[444px] rounded-[20px]">
                 <img
-                  src={productImage}
+                  src={image}
                   alt=""
                   className="h-full max-w-[444px]"
                 />
@@ -144,11 +174,11 @@ const SingleProduct = () => {
             <div className="flex flex-col">
               <div className="flex flex-col mb-6">
                 <h2 className="text-[40px] font-bold text-black uppercase mb-4">
-                  One Life Graphic T-shirt
+                  {title}
                 </h2>
-                <StarRating rating={4.5} maxstars={5} />
+                <StarRating rating={rating} maxstars={5} />
                 <p className="flex items-center gap-3 mt-[14px]">
-                  <span className="text-[32px] font-bold text-black">$260</span>
+                  <span className="text-[32px] font-bold text-black">{price}</span>
                   <span className="text-[32px] line-through font-bold text-black/30">
                     $300
                   </span>
@@ -157,9 +187,7 @@ const SingleProduct = () => {
                   </span>
                 </p>
                 <p className="mt-5 text-4 text-[#000000]/60">
-                  This graphic t-shirt which is perfect for any occasion.
-                  Crafted from a soft and breathable fabric, it offers superior
-                  comfort and style.
+                  {short_description}
                 </p>
               </div>
 
@@ -214,9 +242,7 @@ const SingleProduct = () => {
                           }
                           }
                         >
-                          {selectedLimit === 1 ?
-                            <i onClick={() => setSelectedLimit(0)} className="fa fa-trash text-sm "></i>
-                            : "-"}
+                          -
                         </span>
                         <span className="text-4">{selectedLimit}</span>
                         <span
@@ -228,12 +254,22 @@ const SingleProduct = () => {
                       </div>
                     }
                   />
-                  <CustomButton
-                    className={`px-6 bg-[#000] rounded-[62px] h-[46px] w-100 text-[#fff] flex items-center justify-center`}
-                    type="button"
-                    title="Add to Cart"
-                    onClick={() => addToCartProducts()}
-                  />
+                  {
+                    !checkProductInCart() ?
+                      <CustomButton
+                        className={`px-6 bg-[#000] rounded-[62px] h-[46px] w-100 text-[#fff] flex items-center justify-center`}
+                        type="button"
+                        title="Add to Cart"
+                        onClick={() => addToCartProducts()}
+                      />
+                      :
+                      <CustomButton
+                        className={`px-6 bg-[#000] rounded-[62px] h-[46px] w-100 text-[#fff] flex items-center justify-center`}
+                        type="button"
+                        title="Go to Cart"
+                        onClick={() => redirectToCart()}
+                      />
+                  }
                 </span>
               </div>
             </div>

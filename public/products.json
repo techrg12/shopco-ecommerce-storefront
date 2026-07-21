@@ -6,20 +6,40 @@
     "rating": 4.5,
     "image": "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=500&auto=format&fit=crop&q=80",
     "category": "T-Shirts",
-    "colors": ["#000000", "#727478", "#F5F5F5"],
-    "sizes": ["Small", "Medium", "Large", "X-Large"],
-    "dressStyle": "Casual"
+    "colors": [
+      "#000000",
+      "#727478",
+      "#F5F5F5"
+    ],
+    "sizes": [
+      "Small",
+      "Medium",
+      "Large",
+      "X-Large"
+    ],
+    "dressStyle": "Casual",
+    "description": "Elevate your wardrobe with this classic black t-shirt. Crafted from premium, breathable fabric, it offers a soft feel and a perfect fit for a casual look.",
+    "short_description": "Lightweight and comfortable classic black t-shirt for a relaxed fit."
   },
   {
     "id": 2,
     "title": "Casual Denim Shorts",
     "price": 55,
-    "rating": 4.0,
+    "rating": 4,
     "image": "https://images.unsplash.com/photo-1591195853828-11db59a44f6b?w=500&auto=format&fit=crop&q=80",
     "category": "Shorts",
-    "colors": ["#B9B4B4", "#727478"],
-    "sizes": ["Medium", "Large", "X-Large"],
-    "dressStyle": "Casual"
+    "colors": [
+      "#B9B4B4",
+      "#727478"
+    ],
+    "sizes": [
+      "Medium",
+      "Large",
+      "X-Large"
+    ],
+    "dressStyle": "Casual",
+    "description": "Stay cool and stylish with these casual denim shorts. Designed with comfort in mind, these shorts are perfect for active days, casual hangouts, or workouts.",
+    "short_description": "Breathable and easy-wear casual denim shorts designed for daily comfort."
   },
   {
     "id": 3,
@@ -28,9 +48,21 @@
     "rating": 4.8,
     "image": "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=500&auto=format&fit=crop&q=80",
     "category": "Shirts",
-    "colors": ["#F5F5F5", "#B9B4B4", "#014533"],
-    "sizes": ["Small", "Medium", "Large", "X-Large", "XX-Large"],
-    "dressStyle": "Formal"
+    "colors": [
+      "#F5F5F5",
+      "#B9B4B4",
+      "#014533"
+    ],
+    "sizes": [
+      "Small",
+      "Medium",
+      "Large",
+      "X-Large",
+      "XX-Large"
+    ],
+    "dressStyle": "Formal",
+    "description": "A smart addition to your collection, this oxford linen shirt features high-quality tailoring, a comfortable collar, and premium fabric suitable for formal occasions.",
+    "short_description": "Tailored and classy oxford linen shirt that elevates your style."
   },
   {
     "id": 4,
@@ -39,9 +71,20 @@
     "rating": 4.9,
     "image": "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=500&auto=format&fit=crop&q=80",
     "category": "Hoodies",
-    "colors": ["#000000", "#727478"],
-    "sizes": ["Small", "Medium", "Large", "X-Large", "XX-Large"],
-    "dressStyle": "Casual"
+    "colors": [
+      "#000000",
+      "#727478"
+    ],
+    "sizes": [
+      "Small",
+      "Medium",
+      "Large",
+      "X-Large",
+      "XX-Large"
+    ],
+    "dressStyle": "Casual",
+    "description": "Keep cozy and trendy with this heavyweight hoodie black. Built with warm fleece lining, a comfortable hood, and ribbed cuffs, it is perfect for casual everyday wear.",
+    "short_description": "Cozy and warm heavyweight hoodie black with a premium finish."
   },
   {
     "id": 5,
@@ -50,9 +93,18 @@
     "rating": 4.2,
     "image": "https://images.unsplash.com/photo-1542272604-787c3835535d?w=500&auto=format&fit=crop&q=80",
     "category": "Jeans",
-    "colors": ["#727478", "#000000"],
-    "sizes": ["Medium", "Large", "X-Large"],
-    "dressStyle": "Casual"
+    "colors": [
+      "#727478",
+      "#000000"
+    ],
+    "sizes": [
+      "Medium",
+      "Large",
+      "X-Large"
+    ],
+    "dressStyle": "Casual",
+    "description": "These slim fit blue jeans combine durability and style. With a modern fit and high-quality denim structure, they are an essential piece for any casual outfit.",
+    "short_description": "Stylish and sturdy slim fit blue jeans made from high-grade denim."
   },
   {
     "id": 6,
@@ -61,9 +113,20 @@
     "rating": 4.3,
     "image": "https://images.unsplash.com/photo-1539185441755-769473a23570?w=500&auto=format&fit=crop&q=80",
     "category": "Shorts",
-    "colors": ["#000000", "#F50606", "#727478"],
-    "sizes": ["Small", "Medium", "Large", "X-Large"],
-    "dressStyle": "Gym"
+    "colors": [
+      "#000000",
+      "#F50606",
+      "#727478"
+    ],
+    "sizes": [
+      "Small",
+      "Medium",
+      "Large",
+      "X-Large"
+    ],
+    "dressStyle": "Gym",
+    "description": "Stay cool and stylish with these gym training shorts. Designed with comfort in mind, these shorts are perfect for active days, gym hangouts, or workouts.",
+    "short_description": "Breathable and easy-wear gym training shorts designed for daily comfort."
   },
   {
     "id": 7,
@@ -72,9 +135,19 @@
     "rating": 4.1,
     "image": "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=500&auto=format&fit=crop&q=80",
     "category": "T-Shirts",
-    "colors": ["#014533", "#F5F5F5", "#994500"],
-    "sizes": ["Medium", "Large", "X-Large"],
-    "dressStyle": "Casual"
+    "colors": [
+      "#014533",
+      "#F5F5F5",
+      "#994500"
+    ],
+    "sizes": [
+      "Medium",
+      "Large",
+      "X-Large"
+    ],
+    "dressStyle": "Casual",
+    "description": "Elevate your wardrobe with this striped polo t-shirt. Crafted from premium, breathable fabric, it offers a soft feel and a perfect fit for a casual look.",
+    "short_description": "Lightweight and comfortable striped polo t-shirt for a relaxed fit."
   },
   {
     "id": 8,
@@ -83,9 +156,20 @@
     "rating": 4.7,
     "image": "https://images.unsplash.com/photo-1603252109303-2751441dd157?w=500&auto=format&fit=crop&q=80",
     "category": "Shirts",
-    "colors": ["#000000", "#C90B0B", "#F5DD06"],
-    "sizes": ["Small", "Medium", "Large", "X-Large"],
-    "dressStyle": "Party"
+    "colors": [
+      "#000000",
+      "#C90B0B",
+      "#F5DD06"
+    ],
+    "sizes": [
+      "Small",
+      "Medium",
+      "Large",
+      "X-Large"
+    ],
+    "dressStyle": "Party",
+    "description": "A smart addition to your collection, this party wear satin shirt features high-quality tailoring, a comfortable collar, and premium fabric suitable for party occasions.",
+    "short_description": "Tailored and classy party wear satin shirt that elevates your style."
   },
   {
     "id": 9,
@@ -94,9 +178,20 @@
     "rating": 4.4,
     "image": "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=500&auto=format&fit=crop&q=80",
     "category": "Hoodies",
-    "colors": ["#B9B4B4", "#00C12B", "#F5F5F5"],
-    "sizes": ["Small", "Medium", "Large", "X-Large"],
-    "dressStyle": "Gym"
+    "colors": [
+      "#B9B4B4",
+      "#00C12B",
+      "#F5F5F5"
+    ],
+    "sizes": [
+      "Small",
+      "Medium",
+      "Large",
+      "X-Large"
+    ],
+    "dressStyle": "Gym",
+    "description": "Keep cozy and trendy with this sportswear fleece hoodie. Built with warm fleece lining, a comfortable hood, and ribbed cuffs, it is perfect for gym everyday wear.",
+    "short_description": "Cozy and warm sportswear fleece hoodie with a premium finish."
   },
   {
     "id": 10,
@@ -105,9 +200,19 @@
     "rating": 4.6,
     "image": "https://images.unsplash.com/photo-1576995853123-5a10305d93c0?w=500&auto=format&fit=crop&q=80",
     "category": "Jeans",
-    "colors": ["#B9B4B4", "#727478"],
-    "sizes": ["Small", "Medium", "Large", "X-Large"],
-    "dressStyle": "Casual"
+    "colors": [
+      "#B9B4B4",
+      "#727478"
+    ],
+    "sizes": [
+      "Small",
+      "Medium",
+      "Large",
+      "X-Large"
+    ],
+    "dressStyle": "Casual",
+    "description": "These ripped denim jeans combine durability and style. With a modern fit and high-quality denim structure, they are an essential piece for any casual outfit.",
+    "short_description": "Stylish and sturdy ripped denim jeans made from high-grade denim."
   },
   {
     "id": 11,
@@ -116,9 +221,19 @@
     "rating": 4.3,
     "image": "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?w=500&auto=format&fit=crop&q=80",
     "category": "T-Shirts",
-    "colors": ["#F5F5F5", "#F50606", "#F5DD06"],
-    "sizes": ["Small", "Medium", "Large"],
-    "dressStyle": "Casual"
+    "colors": [
+      "#F5F5F5",
+      "#F50606",
+      "#F5DD06"
+    ],
+    "sizes": [
+      "Small",
+      "Medium",
+      "Large"
+    ],
+    "dressStyle": "Casual",
+    "description": "Elevate your wardrobe with this graphic print summer t-shirt. Crafted from premium, breathable fabric, it offers a soft feel and a perfect fit for a casual look.",
+    "short_description": "Lightweight and comfortable graphic print summer t-shirt for a relaxed fit."
   },
   {
     "id": 12,
@@ -127,9 +242,20 @@
     "rating": 4.2,
     "image": "https://images.unsplash.com/photo-1582552938357-32b906df43c3?w=500&auto=format&fit=crop&q=80",
     "category": "Shorts",
-    "colors": ["#F5F5F5", "#994500", "#B9B4B4"],
-    "sizes": ["Small", "Medium", "Large", "X-Large"],
-    "dressStyle": "Casual"
+    "colors": [
+      "#F5F5F5",
+      "#994500",
+      "#B9B4B4"
+    ],
+    "sizes": [
+      "Small",
+      "Medium",
+      "Large",
+      "X-Large"
+    ],
+    "dressStyle": "Casual",
+    "description": "Stay cool and stylish with these linen drawstring shorts. Designed with comfort in mind, these shorts are perfect for active days, casual hangouts, or workouts.",
+    "short_description": "Breathable and easy-wear linen drawstring shorts designed for daily comfort."
   },
   {
     "id": 13,
@@ -138,9 +264,20 @@
     "rating": 4.5,
     "image": "https://images.unsplash.com/photo-1598033129183-c4f50c736f10?w=500&auto=format&fit=crop&q=80",
     "category": "Shirts",
-    "colors": ["#C90B0B", "#014533", "#000000"],
-    "sizes": ["Medium", "Large", "X-Large", "XX-Large"],
-    "dressStyle": "Casual"
+    "colors": [
+      "#C90B0B",
+      "#014533",
+      "#000000"
+    ],
+    "sizes": [
+      "Medium",
+      "Large",
+      "X-Large",
+      "XX-Large"
+    ],
+    "dressStyle": "Casual",
+    "description": "A smart addition to your collection, this smart casual plaid shirt features high-quality tailoring, a comfortable collar, and premium fabric suitable for casual occasions.",
+    "short_description": "Tailored and classy smart casual plaid shirt that elevates your style."
   },
   {
     "id": 14,
@@ -149,9 +286,20 @@
     "rating": 4.4,
     "image": "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=500&auto=format&fit=crop&q=80",
     "category": "Hoodies",
-    "colors": ["#994500", "#727478", "#000000"],
-    "sizes": ["Small", "Medium", "Large", "X-Large"],
-    "dressStyle": "Casual"
+    "colors": [
+      "#994500",
+      "#727478",
+      "#000000"
+    ],
+    "sizes": [
+      "Small",
+      "Medium",
+      "Large",
+      "X-Large"
+    ],
+    "dressStyle": "Casual",
+    "description": "Keep cozy and trendy with this colorblock pullover hoodie. Built with warm fleece lining, a comfortable hood, and ribbed cuffs, it is perfect for casual everyday wear.",
+    "short_description": "Cozy and warm colorblock pullover hoodie with a premium finish."
   },
   {
     "id": 15,
@@ -160,20 +308,40 @@
     "rating": 4.7,
     "image": "https://images.unsplash.com/photo-1484186139897-d5fc6b908812?w=500&auto=format&fit=crop&q=80",
     "category": "Jeans",
-    "colors": ["#000000", "#727478"],
-    "sizes": ["Small", "Medium", "Large", "X-Large"],
-    "dressStyle": "Formal"
+    "colors": [
+      "#000000",
+      "#727478"
+    ],
+    "sizes": [
+      "Small",
+      "Medium",
+      "Large",
+      "X-Large"
+    ],
+    "dressStyle": "Formal",
+    "description": "These skinny fit black jeans combine durability and style. With a modern fit and high-quality denim structure, they are an essential piece for any formal outfit.",
+    "short_description": "Stylish and sturdy skinny fit black jeans made from high-grade denim."
   },
   {
     "id": 16,
     "title": "Running Track Shorts",
     "price": 28,
-    "rating": 4.0,
+    "rating": 4,
     "image": "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=500&auto=format&fit=crop&q=80",
     "category": "Shorts",
-    "colors": ["#000000", "#00C12B", "#F50606"],
-    "sizes": ["Small", "Medium", "Large"],
-    "dressStyle": "Gym"
+    "colors": [
+      "#000000",
+      "#00C12B",
+      "#F50606"
+    ],
+    "sizes": [
+      "Small",
+      "Medium",
+      "Large"
+    ],
+    "dressStyle": "Gym",
+    "description": "Stay cool and stylish with these running track shorts. Designed with comfort in mind, these shorts are perfect for active days, gym hangouts, or workouts.",
+    "short_description": "Breathable and easy-wear running track shorts designed for daily comfort."
   },
   {
     "id": 17,
@@ -182,9 +350,20 @@
     "rating": 4.2,
     "image": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=500&auto=format&fit=crop&q=80",
     "category": "T-Shirts",
-    "colors": ["#F5F5F5", "#000000", "#B9B4B4"],
-    "sizes": ["Small", "Medium", "Large", "X-Large"],
-    "dressStyle": "Casual"
+    "colors": [
+      "#F5F5F5",
+      "#000000",
+      "#B9B4B4"
+    ],
+    "sizes": [
+      "Small",
+      "Medium",
+      "Large",
+      "X-Large"
+    ],
+    "dressStyle": "Casual",
+    "description": "Elevate your wardrobe with this v-neck solid t-shirt. Crafted from premium, breathable fabric, it offers a soft feel and a perfect fit for a casual look.",
+    "short_description": "Lightweight and comfortable v-neck solid t-shirt for a relaxed fit."
   },
   {
     "id": 18,
@@ -193,9 +372,18 @@
     "rating": 4.8,
     "image": "https://images.unsplash.com/photo-1598032895397-b9472444bf93?w=500&auto=format&fit=crop&q=80",
     "category": "Shirts",
-    "colors": ["#F5F5F5", "#727478"],
-    "sizes": ["Medium", "Large", "X-Large"],
-    "dressStyle": "Formal"
+    "colors": [
+      "#F5F5F5",
+      "#727478"
+    ],
+    "sizes": [
+      "Medium",
+      "Large",
+      "X-Large"
+    ],
+    "dressStyle": "Formal",
+    "description": "A smart addition to your collection, this structured dress shirt features high-quality tailoring, a comfortable collar, and premium fabric suitable for formal occasions.",
+    "short_description": "Tailored and classy structured dress shirt that elevates your style."
   },
   {
     "id": 19,
@@ -204,9 +392,21 @@
     "rating": 4.9,
     "image": "https://images.unsplash.com/photo-1513094735237-8f2714d57c13?w=500&auto=format&fit=crop&q=80",
     "category": "Hoodies",
-    "colors": ["#727478", "#994500", "#014533"],
-    "sizes": ["Medium", "Large", "X-Large", "XX-Large", "3X-Large"],
-    "dressStyle": "Casual"
+    "colors": [
+      "#727478",
+      "#994500",
+      "#014533"
+    ],
+    "sizes": [
+      "Medium",
+      "Large",
+      "X-Large",
+      "XX-Large",
+      "3X-Large"
+    ],
+    "dressStyle": "Casual",
+    "description": "Keep cozy and trendy with this overrun oversized hoodie. Built with warm fleece lining, a comfortable hood, and ribbed cuffs, it is perfect for casual everyday wear.",
+    "short_description": "Cozy and warm overrun oversized hoodie with a premium finish."
   },
   {
     "id": 20,
@@ -215,9 +415,18 @@
     "rating": 4.4,
     "image": "https://images.unsplash.com/photo-1479064555552-3ef4979f8908?w=500&auto=format&fit=crop&q=80",
     "category": "Jeans",
-    "colors": ["#994500", "#B9B4B4"],
-    "sizes": ["Medium", "Large", "X-Large"],
-    "dressStyle": "Formal"
+    "colors": [
+      "#994500",
+      "#B9B4B4"
+    ],
+    "sizes": [
+      "Medium",
+      "Large",
+      "X-Large"
+    ],
+    "dressStyle": "Formal",
+    "description": "These straight fit beige chinos combine durability and style. With a modern fit and high-quality denim structure, they are an essential piece for any formal outfit.",
+    "short_description": "Stylish and sturdy straight fit beige chinos made from high-grade denim."
   },
   {
     "id": 21,
@@ -226,9 +435,19 @@
     "rating": 4.6,
     "image": "https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=500&auto=format&fit=crop&q=80",
     "category": "T-Shirts",
-    "colors": ["#F5DD06", "#F50606", "#00C12B"],
-    "sizes": ["Small", "Medium", "Large"],
-    "dressStyle": "Casual"
+    "colors": [
+      "#F5DD06",
+      "#F50606",
+      "#00C12B"
+    ],
+    "sizes": [
+      "Small",
+      "Medium",
+      "Large"
+    ],
+    "dressStyle": "Casual",
+    "description": "Elevate your wardrobe with this tie-dye urban t-shirt. Crafted from premium, breathable fabric, it offers a soft feel and a perfect fit for a casual look.",
+    "short_description": "Lightweight and comfortable tie-dye urban t-shirt for a relaxed fit."
   },
   {
     "id": 22,
@@ -237,9 +456,20 @@
     "rating": 4.3,
     "image": "https://images.unsplash.com/photo-1562157873-818bc0726f68?w=500&auto=format&fit=crop&q=80",
     "category": "Shorts",
-    "colors": ["#014533", "#994500", "#727478"],
-    "sizes": ["Medium", "Large", "X-Large", "XX-Large"],
-    "dressStyle": "Casual"
+    "colors": [
+      "#014533",
+      "#994500",
+      "#727478"
+    ],
+    "sizes": [
+      "Medium",
+      "Large",
+      "X-Large",
+      "XX-Large"
+    ],
+    "dressStyle": "Casual",
+    "description": "Stay cool and stylish with these cargo utility shorts. Designed with comfort in mind, these shorts are perfect for active days, casual hangouts, or workouts.",
+    "short_description": "Breathable and easy-wear cargo utility shorts designed for daily comfort."
   },
   {
     "id": 23,
@@ -248,9 +478,20 @@
     "rating": 4.5,
     "image": "https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=500&auto=format&fit=crop&q=80",
     "category": "Shirts",
-    "colors": ["#F5F5F5", "#B9B4B4", "#994500"],
-    "sizes": ["Small", "Medium", "Large", "X-Large"],
-    "dressStyle": "Casual"
+    "colors": [
+      "#F5F5F5",
+      "#B9B4B4",
+      "#994500"
+    ],
+    "sizes": [
+      "Small",
+      "Medium",
+      "Large",
+      "X-Large"
+    ],
+    "dressStyle": "Casual",
+    "description": "A smart addition to your collection, this mandarin collar shirt features high-quality tailoring, a comfortable collar, and premium fabric suitable for casual occasions.",
+    "short_description": "Tailored and classy mandarin collar shirt that elevates your style."
   },
   {
     "id": 24,
@@ -259,9 +500,20 @@
     "rating": 4.5,
     "image": "https://images.unsplash.com/photo-1485230895905-ec40ba36b9bc?w=500&auto=format&fit=crop&q=80",
     "category": "Hoodies",
-    "colors": ["#000000", "#727478", "#F50606"],
-    "sizes": ["Small", "Medium", "Large", "X-Large"],
-    "dressStyle": "Gym"
+    "colors": [
+      "#000000",
+      "#727478",
+      "#F50606"
+    ],
+    "sizes": [
+      "Small",
+      "Medium",
+      "Large",
+      "X-Large"
+    ],
+    "dressStyle": "Gym",
+    "description": "Keep cozy and trendy with this zip-up athletic jacket hoodie. Built with warm fleece lining, a comfortable hood, and ribbed cuffs, it is perfect for gym everyday wear.",
+    "short_description": "Cozy and warm zip-up athletic jacket hoodie with a premium finish."
   },
   {
     "id": 25,
@@ -270,9 +522,19 @@
     "rating": 4.8,
     "image": "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=500&auto=format&fit=crop&q=80",
     "category": "Jeans",
-    "colors": ["#727478", "#B9B4B4"],
-    "sizes": ["Small", "Medium", "Large", "X-Large"],
-    "dressStyle": "Casual"
+    "colors": [
+      "#727478",
+      "#B9B4B4"
+    ],
+    "sizes": [
+      "Small",
+      "Medium",
+      "Large",
+      "X-Large"
+    ],
+    "dressStyle": "Casual",
+    "description": "These vintage washed jeans combine durability and style. With a modern fit and high-quality denim structure, they are an essential piece for any casual outfit.",
+    "short_description": "Stylish and sturdy vintage washed jeans made from high-grade denim."
   },
   {
     "id": 26,
@@ -281,9 +543,19 @@
     "rating": 4.1,
     "image": "https://images.unsplash.com/photo-1505022610485-0249ba5b3675?w=500&auto=format&fit=crop&q=80",
     "category": "T-Shirts",
-    "colors": ["#000000", "#727478", "#F50606"],
-    "sizes": ["Small", "Medium", "Large"],
-    "dressStyle": "Gym"
+    "colors": [
+      "#000000",
+      "#727478",
+      "#F50606"
+    ],
+    "sizes": [
+      "Small",
+      "Medium",
+      "Large"
+    ],
+    "dressStyle": "Gym",
+    "description": "Elevate your wardrobe with this gym beast cut-off tee. Crafted from premium, breathable fabric, it offers a soft feel and a perfect fit for a gym look.",
+    "short_description": "Lightweight and comfortable gym beast cut-off tee for a relaxed fit."
   },
   {
     "id": 27,
@@ -292,9 +564,19 @@
     "rating": 4.4,
     "image": "https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=500&auto=format&fit=crop&q=80",
     "category": "Shirts",
-    "colors": ["#F5F5F5", "#F5DD06"],
-    "sizes": ["Small", "Medium", "Large", "X-Large"],
-    "dressStyle": "Casual"
+    "colors": [
+      "#F5F5F5",
+      "#F5DD06"
+    ],
+    "sizes": [
+      "Small",
+      "Medium",
+      "Large",
+      "X-Large"
+    ],
+    "dressStyle": "Casual",
+    "description": "A smart addition to your collection, this linen beach shirt white features high-quality tailoring, a comfortable collar, and premium fabric suitable for casual occasions.",
+    "short_description": "Tailored and classy linen beach shirt white that elevates your style."
   },
   {
     "id": 28,
@@ -303,9 +585,19 @@
     "rating": 4.3,
     "image": "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=500&auto=format&fit=crop&q=80",
     "category": "Hoodies",
-    "colors": ["#F5F5F5", "#F50606", "#B9B4B4"],
-    "sizes": ["Small", "Medium", "Large"],
-    "dressStyle": "Casual"
+    "colors": [
+      "#F5F5F5",
+      "#F50606",
+      "#B9B4B4"
+    ],
+    "sizes": [
+      "Small",
+      "Medium",
+      "Large"
+    ],
+    "dressStyle": "Casual",
+    "description": "Keep cozy and trendy with this cropped fleece hoodie. Built with warm fleece lining, a comfortable hood, and ribbed cuffs, it is perfect for casual everyday wear.",
+    "short_description": "Cozy and warm cropped fleece hoodie with a premium finish."
   },
   {
     "id": 29,
@@ -314,9 +606,18 @@
     "rating": 4.2,
     "image": "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=500&auto=format&fit=crop&q=80",
     "category": "Shorts",
-    "colors": ["#B9B4B4", "#727478"],
-    "sizes": ["Small", "Medium", "Large"],
-    "dressStyle": "Casual"
+    "colors": [
+      "#B9B4B4",
+      "#727478"
+    ],
+    "sizes": [
+      "Small",
+      "Medium",
+      "Large"
+    ],
+    "dressStyle": "Casual",
+    "description": "Stay cool and stylish with these distressed denim shorts. Designed with comfort in mind, these shorts are perfect for active days, casual hangouts, or workouts.",
+    "short_description": "Breathable and easy-wear distressed denim shorts designed for daily comfort."
   },
   {
     "id": 30,
@@ -325,9 +626,19 @@
     "rating": 4.4,
     "image": "https://images.unsplash.com/photo-1565084888279-aca607ecce0c?w=500&auto=format&fit=crop&q=80",
     "category": "Jeans",
-    "colors": ["#727478", "#000000"],
-    "sizes": ["Medium", "Large", "X-Large", "XX-Large"],
-    "dressStyle": "Casual"
+    "colors": [
+      "#727478",
+      "#000000"
+    ],
+    "sizes": [
+      "Medium",
+      "Large",
+      "X-Large",
+      "XX-Large"
+    ],
+    "dressStyle": "Casual",
+    "description": "These regular fit grey jeans combine durability and style. With a modern fit and high-quality denim structure, they are an essential piece for any casual outfit.",
+    "short_description": "Stylish and sturdy regular fit grey jeans made from high-grade denim."
   },
   {
     "id": 31,
@@ -336,20 +647,41 @@
     "rating": 4.3,
     "image": "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=500&auto=format&fit=crop&q=80",
     "category": "T-Shirts",
-    "colors": ["#000000", "#00C12B", "#727478"],
-    "sizes": ["Small", "Medium", "Large", "X-Large"],
-    "dressStyle": "Gym"
+    "colors": [
+      "#000000",
+      "#00C12B",
+      "#727478"
+    ],
+    "sizes": [
+      "Small",
+      "Medium",
+      "Large",
+      "X-Large"
+    ],
+    "dressStyle": "Gym",
+    "description": "Elevate your wardrobe with this activewear dry-fit t-shirt. Crafted from premium, breathable fabric, it offers a soft feel and a perfect fit for a gym look.",
+    "short_description": "Lightweight and comfortable activewear dry-fit t-shirt for a relaxed fit."
   },
   {
     "id": 32,
     "title": "Board Shorts for Swimming",
     "price": 40,
-    "rating": 4.0,
+    "rating": 4,
     "image": "https://images.unsplash.com/photo-1506152983158-b4a74a01c721?w=500&auto=format&fit=crop&q=80",
     "category": "Shorts",
-    "colors": ["#F50606", "#014533", "#F5DD06"],
-    "sizes": ["Medium", "Large", "X-Large"],
-    "dressStyle": "Gym"
+    "colors": [
+      "#F50606",
+      "#014533",
+      "#F5DD06"
+    ],
+    "sizes": [
+      "Medium",
+      "Large",
+      "X-Large"
+    ],
+    "dressStyle": "Gym",
+    "description": "Stay cool and stylish with these board shorts for swimming. Designed with comfort in mind, these shorts are perfect for active days, gym hangouts, or workouts.",
+    "short_description": "Breathable and easy-wear board shorts for swimming designed for daily comfort."
   },
   {
     "id": 33,
@@ -358,9 +690,18 @@
     "rating": 4.7,
     "image": "https://images.unsplash.com/photo-1554568218-0f1715e72254?w=500&auto=format&fit=crop&q=80",
     "category": "Shirts",
-    "colors": ["#F5F5F5", "#B9B4B4"],
-    "sizes": ["Medium", "Large", "X-Large"],
-    "dressStyle": "Formal"
+    "colors": [
+      "#F5F5F5",
+      "#B9B4B4"
+    ],
+    "sizes": [
+      "Medium",
+      "Large",
+      "X-Large"
+    ],
+    "dressStyle": "Formal",
+    "description": "A smart addition to your collection, this formal business striped shirt features high-quality tailoring, a comfortable collar, and premium fabric suitable for formal occasions.",
+    "short_description": "Tailored and classy formal business striped shirt that elevates your style."
   },
   {
     "id": 34,
@@ -369,9 +710,20 @@
     "rating": 4.6,
     "image": "https://images.unsplash.com/photo-1544441893-675973e31985?w=500&auto=format&fit=crop&q=80",
     "category": "Hoodies",
-    "colors": ["#994500", "#000000", "#727478"],
-    "sizes": ["Small", "Medium", "Large", "X-Large"],
-    "dressStyle": "Casual"
+    "colors": [
+      "#994500",
+      "#000000",
+      "#727478"
+    ],
+    "sizes": [
+      "Small",
+      "Medium",
+      "Large",
+      "X-Large"
+    ],
+    "dressStyle": "Casual",
+    "description": "Keep cozy and trendy with this heavy cotton pocket hoodie. Built with warm fleece lining, a comfortable hood, and ribbed cuffs, it is perfect for casual everyday wear.",
+    "short_description": "Cozy and warm heavy cotton pocket hoodie with a premium finish."
   },
   {
     "id": 35,
@@ -380,9 +732,19 @@
     "rating": 4.5,
     "image": "https://images.unsplash.com/photo-1604176354204-9268737828e4?w=500&auto=format&fit=crop&q=80",
     "category": "Jeans",
-    "colors": ["#014533", "#727478"],
-    "sizes": ["Medium", "Large", "X-Large", "XX-Large"],
-    "dressStyle": "Casual"
+    "colors": [
+      "#014533",
+      "#727478"
+    ],
+    "sizes": [
+      "Medium",
+      "Large",
+      "X-Large",
+      "XX-Large"
+    ],
+    "dressStyle": "Casual",
+    "description": "These relaxed fit cargo jeans combine durability and style. With a modern fit and high-quality denim structure, they are an essential piece for any casual outfit.",
+    "short_description": "Stylish and sturdy relaxed fit cargo jeans made from high-grade denim."
   },
   {
     "id": 36,
@@ -391,9 +753,19 @@
     "rating": 4.1,
     "image": "https://images.unsplash.com/photo-1506152983158-b4a74a01c721?w=500&auto=format&fit=crop&q=80",
     "category": "Shorts",
-    "colors": ["#B9B4B4", "#727478", "#000000"],
-    "sizes": ["Small", "Medium", "Large"],
-    "dressStyle": "Casual"
+    "colors": [
+      "#B9B4B4",
+      "#727478",
+      "#000000"
+    ],
+    "sizes": [
+      "Small",
+      "Medium",
+      "Large"
+    ],
+    "dressStyle": "Casual",
+    "description": "Stay cool and stylish with these cotton blend sweatshorts. Designed with comfort in mind, these shorts are perfect for active days, casual hangouts, or workouts.",
+    "short_description": "Breathable and easy-wear cotton blend sweatshorts designed for daily comfort."
   },
   {
     "id": 37,
@@ -402,9 +774,20 @@
     "rating": 4.7,
     "image": "https://images.unsplash.com/photo-1578932750294-f5075e85f44a?w=500&auto=format&fit=crop&q=80",
     "category": "T-Shirts",
-    "colors": ["#000000", "#F50606", "#F5F5F5"],
-    "sizes": ["Medium", "Large", "X-Large", "XX-Large"],
-    "dressStyle": "Party"
+    "colors": [
+      "#000000",
+      "#F50606",
+      "#F5F5F5"
+    ],
+    "sizes": [
+      "Medium",
+      "Large",
+      "X-Large",
+      "XX-Large"
+    ],
+    "dressStyle": "Party",
+    "description": "Elevate your wardrobe with this streetwear grafitti t-shirt. Crafted from premium, breathable fabric, it offers a soft feel and a perfect fit for a party look.",
+    "short_description": "Lightweight and comfortable streetwear grafitti t-shirt for a relaxed fit."
   },
   {
     "id": 38,
@@ -413,9 +796,19 @@
     "rating": 4.3,
     "image": "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=500&auto=format&fit=crop&q=80",
     "category": "Shirts",
-    "colors": ["#B9B4B4", "#727478"],
-    "sizes": ["Small", "Medium", "Large", "X-Large"],
-    "dressStyle": "Casual"
+    "colors": [
+      "#B9B4B4",
+      "#727478"
+    ],
+    "sizes": [
+      "Small",
+      "Medium",
+      "Large",
+      "X-Large"
+    ],
+    "dressStyle": "Casual",
+    "description": "A smart addition to your collection, this casual chambray shirt features high-quality tailoring, a comfortable collar, and premium fabric suitable for casual occasions.",
+    "short_description": "Tailored and classy casual chambray shirt that elevates your style."
   },
   {
     "id": 39,
@@ -424,9 +817,19 @@
     "rating": 4.9,
     "image": "https://images.unsplash.com/photo-1509967419530-da38b4704bc6?w=500&auto=format&fit=crop&q=80",
     "category": "Hoodies",
-    "colors": ["#994500", "#F5F5F5"],
-    "sizes": ["Medium", "Large", "X-Large", "XX-Large"],
-    "dressStyle": "Casual"
+    "colors": [
+      "#994500",
+      "#F5F5F5"
+    ],
+    "sizes": [
+      "Medium",
+      "Large",
+      "X-Large",
+      "XX-Large"
+    ],
+    "dressStyle": "Casual",
+    "description": "Keep cozy and trendy with this premium sherpa lined hoodie. Built with warm fleece lining, a comfortable hood, and ribbed cuffs, it is perfect for casual everyday wear.",
+    "short_description": "Cozy and warm premium sherpa lined hoodie with a premium finish."
   },
   {
     "id": 40,
@@ -435,9 +838,19 @@
     "rating": 4.5,
     "image": "https://images.unsplash.com/photo-1542272604-787c3835535d?w=500&auto=format&fit=crop&q=80",
     "category": "Jeans",
-    "colors": ["#B9B4B4", "#727478"],
-    "sizes": ["Small", "Medium", "Large", "X-Large"],
-    "dressStyle": "Casual"
+    "colors": [
+      "#B9B4B4",
+      "#727478"
+    ],
+    "sizes": [
+      "Small",
+      "Medium",
+      "Large",
+      "X-Large"
+    ],
+    "dressStyle": "Casual",
+    "description": "These tapered light blue jeans combine durability and style. With a modern fit and high-quality denim structure, they are an essential piece for any casual outfit.",
+    "short_description": "Stylish and sturdy tapered light blue jeans made from high-grade denim."
   },
   {
     "id": 41,
@@ -446,9 +859,20 @@
     "rating": 4.6,
     "image": "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?w=500&auto=format&fit=crop&q=80",
     "category": "T-Shirts",
-    "colors": ["#000000", "#F5F5F5", "#727478"],
-    "sizes": ["Small", "Medium", "Large", "X-Large"],
-    "dressStyle": "Casual"
+    "colors": [
+      "#000000",
+      "#F5F5F5",
+      "#727478"
+    ],
+    "sizes": [
+      "Small",
+      "Medium",
+      "Large",
+      "X-Large"
+    ],
+    "dressStyle": "Casual",
+    "description": "Elevate your wardrobe with this basic crewneck t-shirt pack. Crafted from premium, breathable fabric, it offers a soft feel and a perfect fit for a casual look.",
+    "short_description": "Lightweight and comfortable basic crewneck t-shirt pack for a relaxed fit."
   },
   {
     "id": 42,
@@ -457,9 +881,19 @@
     "rating": 4.4,
     "image": "https://images.unsplash.com/photo-1617137984095-74e4e5e3613f?w=500&auto=format&fit=crop&q=80",
     "category": "Shorts",
-    "colors": ["#994500", "#000000", "#B9B4B4"],
-    "sizes": ["Medium", "Large", "X-Large"],
-    "dressStyle": "Formal"
+    "colors": [
+      "#994500",
+      "#000000",
+      "#B9B4B4"
+    ],
+    "sizes": [
+      "Medium",
+      "Large",
+      "X-Large"
+    ],
+    "dressStyle": "Formal",
+    "description": "Stay cool and stylish with these tailored chino shorts. Designed with comfort in mind, these shorts are perfect for active days, formal hangouts, or workouts.",
+    "short_description": "Breathable and easy-wear tailored chino shorts designed for daily comfort."
   },
   {
     "id": 43,
@@ -468,9 +902,20 @@
     "rating": 4.5,
     "image": "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=500&auto=format&fit=crop&q=80",
     "category": "Shirts",
-    "colors": ["#F5DD06", "#F50606", "#014533"],
-    "sizes": ["Small", "Medium", "Large", "X-Large"],
-    "dressStyle": "Party"
+    "colors": [
+      "#F5DD06",
+      "#F50606",
+      "#014533"
+    ],
+    "sizes": [
+      "Small",
+      "Medium",
+      "Large",
+      "X-Large"
+    ],
+    "dressStyle": "Party",
+    "description": "A smart addition to your collection, this retro floral party shirt features high-quality tailoring, a comfortable collar, and premium fabric suitable for party occasions.",
+    "short_description": "Tailored and classy retro floral party shirt that elevates your style."
   },
   {
     "id": 44,
@@ -479,9 +924,20 @@
     "rating": 4.5,
     "image": "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=500&auto=format&fit=crop&q=80",
     "category": "Hoodies",
-    "colors": ["#000000", "#727478", "#00C12B"],
-    "sizes": ["Small", "Medium", "Large", "X-Large"],
-    "dressStyle": "Gym"
+    "colors": [
+      "#000000",
+      "#727478",
+      "#00C12B"
+    ],
+    "sizes": [
+      "Small",
+      "Medium",
+      "Large",
+      "X-Large"
+    ],
+    "dressStyle": "Gym",
+    "description": "Keep cozy and trendy with this ultra soft gym hoodie. Built with warm fleece lining, a comfortable hood, and ribbed cuffs, it is perfect for gym everyday wear.",
+    "short_description": "Cozy and warm ultra soft gym hoodie with a premium finish."
   },
   {
     "id": 45,
@@ -490,9 +946,19 @@
     "rating": 4.6,
     "image": "https://images.unsplash.com/photo-1582552938357-32b906df43c3?w=500&auto=format&fit=crop&q=80",
     "category": "Jeans",
-    "colors": ["#F5F5F5", "#B9B4B4"],
-    "sizes": ["Small", "Medium", "Large", "X-Large"],
-    "dressStyle": "Party"
+    "colors": [
+      "#F5F5F5",
+      "#B9B4B4"
+    ],
+    "sizes": [
+      "Small",
+      "Medium",
+      "Large",
+      "X-Large"
+    ],
+    "dressStyle": "Party",
+    "description": "These white straight leg denim combine durability and style. With a modern fit and high-quality denim structure, they are an essential piece for any party outfit.",
+    "short_description": "Stylish and sturdy white straight leg denim made from high-grade denim."
   },
   {
     "id": 46,
@@ -501,9 +967,20 @@
     "rating": 4.8,
     "image": "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=500&auto=format&fit=crop&q=80",
     "category": "T-Shirts",
-    "colors": ["#000000", "#994500", "#014533"],
-    "sizes": ["Medium", "Large", "X-Large", "XX-Large"],
-    "dressStyle": "Casual"
+    "colors": [
+      "#000000",
+      "#994500",
+      "#014533"
+    ],
+    "sizes": [
+      "Medium",
+      "Large",
+      "X-Large",
+      "XX-Large"
+    ],
+    "dressStyle": "Casual",
+    "description": "Elevate your wardrobe with this oversized heavyweight tee. Crafted from premium, breathable fabric, it offers a soft feel and a perfect fit for a casual look.",
+    "short_description": "Lightweight and comfortable oversized heavyweight tee for a relaxed fit."
   },
   {
     "id": 47,
@@ -512,9 +989,20 @@
     "rating": 4.5,
     "image": "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=500&auto=format&fit=crop&q=80",
     "category": "Jeans",
-    "colors": ["#727478", "#000000", "#B9B4B4"],
-    "sizes": ["Small", "Medium", "Large", "X-Large"],
-    "dressStyle": "Gym"
+    "colors": [
+      "#727478",
+      "#000000",
+      "#B9B4B4"
+    ],
+    "sizes": [
+      "Small",
+      "Medium",
+      "Large",
+      "X-Large"
+    ],
+    "dressStyle": "Gym",
+    "description": "These classic sweatpants joggers combine durability and style. With a modern fit and high-quality denim structure, they are an essential piece for any gym outfit.",
+    "short_description": "Stylish and sturdy classic sweatpants joggers made from high-grade denim."
   },
   {
     "id": 48,
@@ -523,9 +1011,20 @@
     "rating": 4.6,
     "image": "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=500&auto=format&fit=crop&q=80",
     "category": "Shirts",
-    "colors": ["#C90B0B", "#000000", "#014533"],
-    "sizes": ["Small", "Medium", "Large", "X-Large"],
-    "dressStyle": "Casual"
+    "colors": [
+      "#C90B0B",
+      "#000000",
+      "#014533"
+    ],
+    "sizes": [
+      "Small",
+      "Medium",
+      "Large",
+      "X-Large"
+    ],
+    "dressStyle": "Casual",
+    "description": "A smart addition to your collection, this flannel button up shirt features high-quality tailoring, a comfortable collar, and premium fabric suitable for casual occasions.",
+    "short_description": "Tailored and classy flannel button up shirt that elevates your style."
   },
   {
     "id": 49,
@@ -534,9 +1033,19 @@
     "rating": 4.8,
     "image": "https://images.unsplash.com/photo-1485230895905-ec40ba36b9bc?w=500&auto=format&fit=crop&q=80",
     "category": "Hoodies",
-    "colors": ["#000000", "#727478"],
-    "sizes": ["Small", "Medium", "Large", "X-Large"],
-    "dressStyle": "Gym"
+    "colors": [
+      "#000000",
+      "#727478"
+    ],
+    "sizes": [
+      "Small",
+      "Medium",
+      "Large",
+      "X-Large"
+    ],
+    "dressStyle": "Gym",
+    "description": "Keep cozy and trendy with this zip up tech fleece hoodie. Built with warm fleece lining, a comfortable hood, and ribbed cuffs, it is perfect for gym everyday wear.",
+    "short_description": "Cozy and warm zip up tech fleece hoodie with a premium finish."
   },
   {
     "id": 50,
@@ -545,8 +1054,18 @@
     "rating": 4.2,
     "image": "https://images.unsplash.com/photo-1591195853828-11db59a44f6b?w=500&auto=format&fit=crop&q=80",
     "category": "Shorts",
-    "colors": ["#994500", "#B9B4B4"],
-    "sizes": ["Small", "Medium", "Large", "X-Large"],
-    "dressStyle": "Casual"
+    "colors": [
+      "#994500",
+      "#B9B4B4"
+    ],
+    "sizes": [
+      "Small",
+      "Medium",
+      "Large",
+      "X-Large"
+    ],
+    "dressStyle": "Casual",
+    "description": "Stay cool and stylish with these classic khaki shorts. Designed with comfort in mind, these shorts are perfect for active days, casual hangouts, or workouts.",
+    "short_description": "Breathable and easy-wear classic khaki shorts designed for daily comfort."
   }
 ]

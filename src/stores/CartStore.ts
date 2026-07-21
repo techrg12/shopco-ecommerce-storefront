@@ -1,6 +1,6 @@
 import { create } from "zustand"
 
-interface CartPropduct {
+interface CartProduct {
     id: number,
     title: string,
     price: number,
@@ -12,17 +12,21 @@ interface CartPropduct {
 
 interface CartState {
     cart: number,
-    addToCart: () => void;
+    addToCart: (count?:number) => void;
     incrementCart: () => void;
     descrementCart:() => void;
-    cartProduct: (data: CartPropduct) => void;
+    cartProduct: (data: CartProduct) => void;
+    cartItem: CartProduct[];
+    removeCartProduct:(id: number) => void;
+
 }
 
 const useCartStore = create<CartState>((set) => ({
     cart:0,
-    addToCart: () => 
+    cartItem:[],
+    addToCart: (count = 1) => 
         set((state) => ({
-            cart: state.cart + 1
+            cart: state.cart + count
         })),
     incrementCart: () => {
         set((state) => ({
@@ -34,10 +38,14 @@ const useCartStore = create<CartState>((set) => ({
             cart: state.cart - 1
         }))
     },
-    cartProduct: (data: CartPropduct) => {
-        console.log(data, "dataxxxxxx")
-        set(() => ({
-
+    cartProduct: (data: CartProduct) => {
+        set((state) => ({
+          cartItem: [...state.cartItem, data]
+        }))
+    },
+    removeCartProduct: (id: number) => {
+        set((state) => ({
+            cartItem: state.cartItem.filter((items) => items.id !== id)
         }))
     }
 

@@ -11,7 +11,7 @@ const Banner = () => {
         backgroundImage: `url(${mainbanner})`,
       }}
     >
-      <Container>``
+      <Container>
         <div className="max-w-[596px]">
           <h1 className="text-[36px] leading-[34px] lg:leading-[64px]  lg:text-[64px] font-bold">
             FIND CLOTHES THAT MATCHES YOUR STYLE

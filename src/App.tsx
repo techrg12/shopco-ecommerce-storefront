@@ -1,7 +1,7 @@
 import { Suspense } from "react"
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import Layout from "./components/Layout";
-import { Home, SingleProduct, Shop } from "./routes/LazyRoutes";
+import { Home, SingleProduct, Shop, PageNotFound, Cart } from "./routes/LazyRoutes";
 
 function App() {
   return (
@@ -18,6 +18,8 @@ function App() {
             <Route path="/product/:id" element={<SingleProduct />} />
             <Route path="newarrivals" />
             <Route path="/brands" />
+            <Route path="/cart" element={<Cart />} />
+            <Route path="*" element={<PageNotFound />} />
           </Routes>
         </Suspense>
       </Layout>

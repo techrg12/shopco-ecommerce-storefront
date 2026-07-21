@@ -4,9 +4,39 @@ import Container from "../common/Container";
 import cart from "../assets/images/carticon.svg";
 import user from "../assets/images/usericon.svg";
 import useCartStore from "../stores/CartStore";
+import { useRef, useState } from "react";
+import { useProducts } from "../hooks/useProducts";
+
+interface productSearch {
+  title: string,
+  id: number
+}
 
 const Header = () => {
+  const { data, isLoading } = useProducts();
+
+  const timerRef = useRef(null)
   const cartItems = useCartStore((state) => state.cart);
+  const [searchQuery, setSearchQuery] = useState<[]>([]);
+
+  const onHandleSearch = (value) => {
+    clearTimeout(timerRef.current);
+
+    timerRef.current = setTimeout(() => {
+
+      if (!value.trim()) {
+        setSearchQuery([]);
+        return;
+      }
+
+      const searchProducts = data.filter((items: productSearch) => {
+        return items.title.toLowerCase().includes(value)
+      });
+      setSearchQuery(searchProducts);
+
+    }, 500)
+
+  }
 
   return (
     <header className="sticky top-0 z-100 border-b border-(--border) bg-white">
@@ -54,14 +84,24 @@ const Header = () => {
           </ul>
         </nav>
 
-        <div className="w-full ml-auto">
+        <div className="w-full ml-auto relative">
           <CustomInput
             className="h-12 w-full bg-[#F0F0F0] rounded-[62px] px-12 py-4 "
             name="search"
             type="text"
             placeholder="Search for products..."
             hasPreIcon={true}
+            onChange={(e) => onHandleSearch(e.target.value)}
           />
+          {searchQuery.length > 0 && <div className="absolute left-0 top-12 border-1 rounded-[10px] w-full bg-white p-2">
+            {
+              searchQuery.map((items: productSearch) => {
+                return (
+                  <h3 key={items.id}>{items.title}</h3>
+                )
+              })
+            }
+          </div>}
         </div>
         <div className="flex items-center gap-6">
           <span className="w-6 h-6 relative flex gap-3">

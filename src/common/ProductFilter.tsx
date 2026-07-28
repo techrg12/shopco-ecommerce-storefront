@@ -85,8 +85,10 @@ const ProductFilter = () => {
   const [selectColor, setSelectColor] = useState<string>("brown");
   const [selectSize, setSelectSize] = useState<string>("small");
 
-  const handleSliderChange = (value: number[]) => {
-    setSliderValue(value)
+  const handleSliderChange = (value: number | number[]) => {
+    if (Array.isArray(value)) {
+      setSliderValue(value);
+    }
   }
 
   const handleColorCHange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -165,6 +167,10 @@ const ProductFilter = () => {
                 railStyle={{ backgroundColor: '#F0F0F0', height: "6px" }}
                 onChange={handleSliderChange}
               />
+              <div className="flex justify-between items-center mt-4 text-sm font-semibold text-black">
+                <span>${sliderValue[0]}</span>
+                <span>${sliderValue[1]}</span>
+              </div>
             </div>
           </div>
           <div className="py-6 border-b-[1px] border-[#000]/10">
@@ -231,6 +237,9 @@ const ProductFilter = () => {
             </div>
           </div>
 
+          <button className="w-full mt-6 bg-black text-white py-3.5 rounded-full text-sm font-semibold hover:bg-black/90 transition-colors uppercase tracking-wider">
+            Apply Filter
+          </button>
         </div>
       </div >
     </>

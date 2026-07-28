@@ -1,4 +1,5 @@
 import Container from "../common/Container";
+import { Link } from "react-router-dom";
 import Visa from "../assets/images/Visa.svg"
 import Mastercard from "../assets/images/Mastercard.svg"
 import Paypal from "../assets/images/Paypal.svg"
@@ -70,7 +71,11 @@ const Footer = () => {
             <div className="flex flex-col">
               <span className="font-medium text-4 text-[#000]  mb-[26px]">Help</span>
               <ul className="flex flex-col gap-[13px] whitespace-nowrap">
-                <li>Customer Support</li>
+                <li>
+                  <Link to="/contact" className="hover:text-black transition-colors">
+                    Contact Us
+                  </Link>
+                </li>
                 <li>Delivery Details</li>
                 <li>Terms & Conditions</li>
                 <li>Privacy Policy</li>

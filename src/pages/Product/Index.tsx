@@ -110,7 +110,6 @@ const SingleProduct = () => {
   };
 
   const addToCartProducts = () => {
-
     cartProduct({
       id: Number(id),
       title: title,

@@ -16,8 +16,10 @@ import category2 from "../../assets/images/category2.png"
 import category3 from "../../assets/images/category3.png"
 import category4 from "../../assets/images/category4.png"
 import ProductCard from "../../common/ProductCard";
+import { useNavigate } from "react-router-dom";
 
 const Home = () => {
+  const navigate = useNavigate();
 
   const prodData = [
     {
@@ -99,6 +101,7 @@ const Home = () => {
             className="px-[54px] py-[16px] w-[218px] mt-9  border-[1px] border-black rounded-[62px]"
             title="View All"
             type="button"
+            onClick={() => { navigate("/shop"); }}
           />
         </Container>
       </div >
@@ -117,6 +120,7 @@ const Home = () => {
             className="px-[54px] py-[16px] w-[218px] mt-9  border-[1px] border-black rounded-[62px]"
             title="View All"
             type="button"
+            onClick={() => { navigate("/shop"); }}
           />
         </Container>
       </div >
@@ -127,16 +131,16 @@ const Home = () => {
           <div className="px-6 md:px-16 flex justify-center pt-[40px] md:pt-[80px] pb-[76px] flex-col bg-[#F0F0F0] rounded-[40px]">
             <h2 className="text-[32px] md:text-[48px] font-bold text-black mb-[64px] text-center leading-[36px]">BROWSE BY DRESS STYLE</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-              <div className="relative bg-no-repeat bg-cover min-h-[289px] w-full lg:col-span-1 " style={{ backgroundImage: `url(${category1})` }}>
+              <div className="relative bg-no-repeat bg-cover min-h-[289px] w-full lg:col-span-1 cursor-pointer hover:scale-[1.02] transition-transform duration-300" style={{ backgroundImage: `url(${category1})` }} onClick={() => { navigate('/shop?style=casual') }}>
                 <span className="absolute top-[25px] left-[36px] text-[24px] md:text-[36px] font-bold text-black">Casual</span>
               </div>
-              <div className="relative bg-no-repeat bg-cover min-h-[289px] w-full lg:col-span-2 " style={{ backgroundImage: `url(${category3})` }}>
+              <div className="relative bg-no-repeat bg-cover min-h-[289px] w-full lg:col-span-2 cursor-pointer hover:scale-[1.02] transition-transform duration-300" style={{ backgroundImage: `url(${category3})` }} onClick={() => { navigate('/shop?style=party') }}>
                 <span className="absolute top-[25px] left-[36px] text-[24px] md:text-[36px] font-bold text-black">Partywear</span>
               </div>
-              <div className="relative bg-no-repeat bg-cover min-h-[289px] w-full lg:col-span-2 " style={{ backgroundImage: `url(${category2})` }}>
+              <div className="relative bg-no-repeat bg-cover min-h-[289px] w-full lg:col-span-2 cursor-pointer hover:scale-[1.02] transition-transform duration-300" style={{ backgroundImage: `url(${category2})` }} onClick={() => { navigate('/shop?style=formal') }}>
                 <span className="absolute top-[25px] left-[36px] text-[24px] md:text-[36px] font-bold text-black">Formal</span>
               </div>
-              <div className="relative bg-no-repeat bg-cover min-h-[289px] w-full lg:col-span-1 " style={{ backgroundImage: `url(${category4})` }}>
+              <div className="relative bg-no-repeat bg-cover min-h-[289px] w-full lg:col-span-1 cursor-pointer hover:scale-[1.02] transition-transform duration-300" style={{ backgroundImage: `url(${category4})` }} onClick={() => { navigate('/shop?style=gym') }}>
                 <span className="absolute top-[25px] left-[36px] text-[24px] md:text-[36px] font-bold text-black">Gym</span>
               </div>
             </div>

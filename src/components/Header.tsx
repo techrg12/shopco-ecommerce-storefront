@@ -13,30 +13,30 @@ interface productSearch {
 }
 
 const Header = () => {
-  const { data, isLoading } = useProducts();
+  const { data } = useProducts();
 
-  const timerRef = useRef(null)
-  const cartItems = useCartStore((state) => state.cart);
+  const timerRef = useRef<number | undefined>(undefined);
+  const cartItems = useCartStore((state) => state.cartItem);
   const [searchQuery, setSearchQuery] = useState<[]>([]);
 
-  const onHandleSearch = (value) => {
-    clearTimeout(timerRef.current);
+  const onHandleSearch = (value: string) => {
+    if (timerRef.current) {
+      clearTimeout(timerRef.current);
+    }
 
-    timerRef.current = setTimeout(() => {
-
+    timerRef.current = window.setTimeout(() => {
       if (!value.trim()) {
         setSearchQuery([]);
         return;
       }
 
+      if (!data) return;
       const searchProducts = data.filter((items: productSearch) => {
-        return items.title.toLowerCase().includes(value)
+        return items.title.toLowerCase().includes(value.toLowerCase());
       });
       setSearchQuery(searchProducts);
-
-    }, 500)
-
-  }
+    }, 500);
+  };
 
   return (
     <header className="sticky top-0 z-100 border-b border-(--border) bg-white">
@@ -53,32 +53,88 @@ const Header = () => {
           <span className="text-[25.2px] md:text-[32px] text-black font-bold">SHOP.CO</span>
         </Link>
         {/* For desktop */}
-        <nav className="hidden md:flex">
+        <nav className="hidden  md:flex">
           <ul className="flex items-center gap-6 list-none m-0 p-0">
-            <li className="whitespace-nowrap flex gap-2 items-center ">
+            <li className="group relative whitespace-nowrap flex gap-2 items-center ">
               <Link className="text-[16px] text-black" to="/shop">
                 Shop{" "}
               </Link>
-              <svg xmlns="http://w3.org" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" className="w-4 h-4 mt-0.5">
-                <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+              <svg xmlns="http://w3.org" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor" className="w-4 h-4 mt-0.5">
+                <path strokeLinecap="round" strokeLinejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
               </svg>
+              <div className="hidden group-hover:flex  absolute left-0 top-full pt-4">
+                <ul className="flex flex-col gap-4 bg-white border-[1px] border-[#000000]/10 min-w-[150px] py-[20px] px-[15px] rounded-[10px]">
+                  <li
+                    className="relative group/submenu"
+                  ><Link className="text-black hover:opacity-70 flex justify-between items-center pl-4" to="/shop?category=mens">Men's Clothing
+                      <svg xmlns="http://w3.org" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor" className="w-3 h-3">
+                        <path strokeLinecap="round" strokeLinejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
+                      </svg>
+                    </Link>
+                    <div className="hidden group-hover/submenu:block absolute left-full top-0 pl-4">
+                      <ul className="flex flex-col gap-4 bg-white border-[1px] border-[#000000]/10 min-w-[150px] py-[20px] px-[15px] rounded-[10px] shadow-lg">
+                        <li><Link className="text-black hover:opacity-70" to="/shop?category=mens-shirts">Shirts</Link></li>
+                        <li><Link className="text-black hover:opacity-70" to="/shop?category=mens-pants">Pants</Link></li>
+                        <li><Link className="text-black hover:opacity-70" to="/shop?category=mens-shoes">Shoes</Link></li>
+                      </ul>
+                    </div>
+                  </li>
+
+                  <li
+                    className="relative group/submenu"
+                  ><Link className="text-black hover:opacity-70 flex justify-between items-center pl-4" to="/shop?category=womens">Women's Clothing
+                      <svg xmlns="http://w3.org" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor" className="w-3 h-3">
+                        <path strokeLinecap="round" strokeLinejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
+                      </svg>
+                    </Link>
+                    <div className="hidden group-hover/submenu:block absolute left-full top-0 pl-4">
+                      <ul className="flex flex-col gap-4 bg-white border-[1px] border-[#000000]/10 min-w-[150px] py-[20px] px-[15px] rounded-[10px] shadow-lg">
+                        <li><Link className="text-black hover:opacity-70" to="/shop?category=womens-shirts">Shirts</Link></li>
+                        <li><Link className="text-black hover:opacity-70" to="/shop?category=womens-pants">Pants</Link></li>
+                        <li><Link className="text-black hover:opacity-70" to="/shop?category=womens-shoes">Shoes</Link></li>
+                      </ul>
+                    </div>
+                  </li>
+                  <li
+                    className="relative group/submenu"
+                  ><Link className="text-black hover:opacity-70 flex justify-between items-center pl-4" to="/shop?category=kids">Kids
+                      <svg xmlns="http://w3.org" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor" className="w-3 h-3">
+                        <path strokeLinecap="round" strokeLinejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
+                      </svg>
+                    </Link>
+                    <div className="hidden group-hover/submenu:block absolute left-full top-0 pl-4">
+                      <ul className="flex flex-col gap-4 bg-white border-[1px] border-[#000000]/10 min-w-[150px] py-[20px] px-[15px] rounded-[10px] shadow-lg">
+                        <li><Link className="text-black hover:opacity-70" to="/shop?category=kids-shirts">Shirts</Link></li>
+                        <li><Link className="text-black hover:opacity-70" to="/shop?category=kids-pants">Pants</Link></li>
+                        <li><Link className="text-black hover:opacity-70" to="/shop?category=kids-shoes">Shoes</Link></li>
+                      </ul>
+                    </div>
+                  </li>
+                </ul>
+              </div>
             </li>
             <li className="whitespace-nowrap">
-              <Link className="text-[16px] text-black" to="/shop">
+              <Link className="text-[16px] text-black hover:opacity-75 transition-opacity" to="/shop?onsale=true">
                 {" "}
                 On Sale{" "}
               </Link>
             </li>
             <li className="whitespace-nowrap">
-              <Link className="text-[16px] text-black" to="/shop">
+              <Link className="text-[16px] text-black hover:opacity-75 transition-opacity" to="/newarrivals">
                 {" "}
                 New Arrivals{" "}
               </Link>
             </li>
             <li className="whitespace-nowrap">
-              <Link className="text-[16px] text-black" to="/shop">
+              <Link className="text-[16px] text-black hover:opacity-75 transition-opacity" to="/brands">
                 {" "}
                 Brands{" "}
+              </Link>
+            </li>
+            <li className="whitespace-nowrap">
+              <Link className="text-[16px] text-black hover:opacity-75 transition-opacity" to="/contact">
+                {" "}
+                Contact Us{" "}
               </Link>
             </li>
           </ul>
@@ -104,13 +160,21 @@ const Header = () => {
           </div>}
         </div>
         <div className="flex items-center gap-6">
-          <span className="w-6 h-6 relative flex gap-3">
+          <Link to="/cart" className="w-6 h-6 relative flex gap-3 hover:opacity-85">
             <img className="w-full h-full " src={cart} alt="Cart" />
-            {cartItems > 0 && <span className="absolute w-5 h-5 font-bold flex items-center justify-center -top-2 right-2 bg-red-500 text-white rounded-full">{cartItems}</span>}
-          </span>
-          <span className="w-6 h-6">
-            <img src={user} alt="User" />
-          </span>
+            {cartItems.length > 0 && <span className="absolute w-5 h-5 font-bold flex items-center justify-center -top-2 right-2 bg-red-500 text-white rounded-full">{cartItems.length}</span>}
+          </Link>
+
+          <div className="group w-6 h-6 cursor-pointer relative">
+            <img src={user} alt="User" className="" />
+            {/* Wrapper with padding creates an invisible 'bridge' so hover doesn't break */}
+            <div className="hidden group-hover:block absolute right-0 top-full pt-2">
+              <ul className="flex flex-col gap-4 bg-white border-[1px] border-[#000000]/10 min-w-[130px] py-[20px] px-[15px] rounded-[10px]">
+                <li><Link to="/login" className="hover:opacity-70">Sign In</Link></li>
+                <li><Link to="/register" className="hover:opacity-70">Register</Link></li>
+              </ul>
+            </div>
+          </div>
         </div>
       </Container>
     </header>

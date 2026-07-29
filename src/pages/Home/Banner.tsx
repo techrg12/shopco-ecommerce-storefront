@@ -2,8 +2,10 @@ import mainbanner from "../../assets/images/mainbanner.svg";
 import bannerModal from "../../assets/images/bannerModal.png";
 import Container from "../../common/Container";
 import CustomButton from "../../common/CustomButton";
+import { useNavigate } from "react-router-dom";
 
 const Banner = () => {
+  const navigate = useNavigate();
   return (
     <div
       className="bg-[#F2F0F1] flex flex-col min-h-[663px] justify-start lg:justify-center bg-contain bg-right-bottom bg-no-repeat pt-[40px] lg:pt-0"
@@ -25,6 +27,7 @@ const Banner = () => {
             className="mt-8 bg-black w-full lg:w-[210px] text-white px-13.5 rounded-[62px] py-4"
             title="Shop Now"
             type="button"
+            onClick={() => { navigate("/shop"); }}
           />
           <div className="flex gap-[30px] justify-center lg:justify-start lg:gap-16 mt-12 lg:flex-nowrap flex-wrap">
             <div className="flex flex-col">

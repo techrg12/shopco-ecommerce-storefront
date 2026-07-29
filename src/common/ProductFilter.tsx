@@ -4,6 +4,7 @@ import filter from "../assets/images/filter.png"
 import { useState } from 'react';
 import ColorList from './ColorList';
 import SizeList from './SizeList';
+import { Link } from 'react-router-dom';
 
 const colorsList = [
   {
@@ -85,8 +86,10 @@ const ProductFilter = () => {
   const [selectColor, setSelectColor] = useState<string>("brown");
   const [selectSize, setSelectSize] = useState<string>("small");
 
-  const handleSliderChange = (value: number[]) => {
-    setSliderValue(value)
+  const handleSliderChange = (value: number | number[]) => {
+    if (Array.isArray(value)) {
+      setSliderValue(value);
+    }
   }
 
   const handleColorCHange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -107,31 +110,35 @@ const ProductFilter = () => {
         <div className="">
           <div className="border-b-[1px] border-t-[1px] border-[#000]/10 py-6 my-6">
             <ul className='flex flex-col gap-5.5'>
-              <li className="text-[14px] text-[#000]/60 flex items-center justify-between">
-                <span>T-Shirts</span>
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor" className="w-4 h-4">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
-                </svg>
+              <li>
+                <Link to="/shop?category=tshirts" className="text-[14px] text-[#000]/60 flex items-center justify-between hover:text-black transition-colors">
+                  <span>T-Shirts</span>
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor" className="w-4 h-4"><path strokeLinecap="round" strokeLinejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" /></svg>
+                </Link>
               </li>
-              <li className="text-[14px] text-[#000]/60 flex items-center justify-between">Shorts
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor" className="w-4 h-4">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
-                </svg>
+              <li>
+                <Link to="/shop?category=shorts" className="text-[14px] text-[#000]/60 flex items-center justify-between hover:text-black transition-colors">
+                  <span>Shorts</span>
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor" className="w-4 h-4"><path strokeLinecap="round" strokeLinejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" /></svg>
+                </Link>
               </li>
-              <li className="text-[14px] text-[#000]/60 flex items-center justify-between">Shirts
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor" className="w-4 h-4">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
-                </svg>
+              <li>
+                <Link to="/shop?category=shirts" className="text-[14px] text-[#000]/60 flex items-center justify-between hover:text-black transition-colors">
+                  <span>Shirts</span>
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor" className="w-4 h-4"><path strokeLinecap="round" strokeLinejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" /></svg>
+                </Link>
               </li>
-              <li className="text-[14px] text-[#000]/60 flex items-center justify-between">Hoodies
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor" className="w-4 h-4">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
-                </svg>
+              <li>
+                <Link to="/shop?category=hoodies" className="text-[14px] text-[#000]/60 flex items-center justify-between hover:text-black transition-colors">
+                  <span>Hoodies</span>
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor" className="w-4 h-4"><path strokeLinecap="round" strokeLinejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" /></svg>
+                </Link>
               </li>
-              <li className="text-[14px] text-[#000]/60 flex items-center justify-between">Jeans
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor" className="w-4 h-4">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
-                </svg>
+              <li>
+                <Link to="/shop?category=jeans" className="text-[14px] text-[#000]/60 flex items-center justify-between hover:text-black transition-colors">
+                  <span>Jeans</span>
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor" className="w-4 h-4"><path strokeLinecap="round" strokeLinejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" /></svg>
+                </Link>
               </li>
             </ul>
           </div>
@@ -165,6 +172,10 @@ const ProductFilter = () => {
                 railStyle={{ backgroundColor: '#F0F0F0', height: "6px" }}
                 onChange={handleSliderChange}
               />
+              <div className="flex justify-between items-center mt-4 text-sm font-semibold text-black">
+                <span>${sliderValue[0]}</span>
+                <span>${sliderValue[1]}</span>
+              </div>
             </div>
           </div>
           <div className="py-6 border-b-[1px] border-[#000]/10">
@@ -201,36 +212,37 @@ const ProductFilter = () => {
             <h3 className="text-5 font-bold text-black">Dress Style</h3>
             <div className="mt-5">
               <ul className='flex flex-col gap-5.5'>
-                <li className="text-[14px] text-[#000]/60 flex items-center justify-between">
-                  <span>T-Shirts</span>
-                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor" className="w-4 h-4">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
-                  </svg>
+                <li>
+                  <Link to="/shop?style=casual" className="text-[14px] text-[#000]/60 flex items-center justify-between hover:text-black transition-colors">
+                    <span>Casual</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor" className="w-4 h-4"><path strokeLinecap="round" strokeLinejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" /></svg>
+                  </Link>
                 </li>
-                <li className="text-[14px] text-[#000]/60 flex items-center justify-between">Shorts
-                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor" className="w-4 h-4">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
-                  </svg>
+                <li>
+                  <Link to="/shop?style=formal" className="text-[14px] text-[#000]/60 flex items-center justify-between hover:text-black transition-colors">
+                    <span>Formal</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor" className="w-4 h-4"><path strokeLinecap="round" strokeLinejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" /></svg>
+                  </Link>
                 </li>
-                <li className="text-[14px] text-[#000]/60 flex items-center justify-between">Shirts
-                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor" className="w-4 h-4">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
-                  </svg>
+                <li>
+                  <Link to="/shop?style=party" className="text-[14px] text-[#000]/60 flex items-center justify-between hover:text-black transition-colors">
+                    <span>Party</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor" className="w-4 h-4"><path strokeLinecap="round" strokeLinejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" /></svg>
+                  </Link>
                 </li>
-                <li className="text-[14px] text-[#000]/60 flex items-center justify-between">Hoodies
-                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor" className="w-4 h-4">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
-                  </svg>
-                </li>
-                <li className="text-[14px] text-[#000]/60 flex items-center justify-between">Jeans
-                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor" className="w-4 h-4">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
-                  </svg>
+                <li>
+                  <Link to="/shop?style=gym" className="text-[14px] text-[#000]/60 flex items-center justify-between hover:text-black transition-colors">
+                    <span>Gym</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor" className="w-4 h-4"><path strokeLinecap="round" strokeLinejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" /></svg>
+                  </Link>
                 </li>
               </ul>
             </div>
           </div>
 
+          <button className="w-full mt-6 bg-black text-white py-3.5 rounded-full text-sm font-semibold hover:bg-black/90 transition-colors uppercase tracking-wider">
+            Apply Filter
+          </button>
         </div>
       </div >
     </>

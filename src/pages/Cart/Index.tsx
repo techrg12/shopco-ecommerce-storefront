@@ -1,8 +1,8 @@
 import Container from "../../common/Container";
 import CustomButton from "../../common/CustomButton";
-import { useState } from "react";
 import CustomInput from "../../common/CustomInput";
 import useCartStore from "../../stores/CartStore";
+import { useNavigate } from "react-router-dom";
 
 interface cartDataItems {
   id: number,
@@ -14,25 +14,28 @@ interface cartDataItems {
   size: string
 }
 
-
 const CartPage = () => {
-  const [selectedLimit, setSelectedLimit] = useState<number>(1);
-  const { cartItem, removeCartProduct } = useCartStore((state) => state);
+  const navigate = useNavigate();
+  const { cartItem, removeCartProduct, updateCartProductCount } = useCartStore((state) => state);
 
-  const handleLimitChange = (type: string) => {
+  const handleLimitChange = (type: string, item: cartDataItems) => {
+    const { id, count } = item
     switch (type) {
       case "increment":
-        setSelectedLimit((prev) => prev + 1);
+        updateCartProductCount(Number(id), count + 1)
         break;
       case "decrement":
-        setSelectedLimit((prev) => prev - 1);
+        updateCartProductCount(Number(id), count - 1)
         break;
       default:
         break;
     }
   };
 
-  console.log(cartItem, "cartItem")
+  const subTotal = cartItem.reduce((acc, item) => acc + (item.price * item.count), 0);
+  const discount = 0; // subTotal > 0 ? (subTotal * 0.20) : 0;
+  const deliveryFee = 0; // subTotal > 0 ? 15 : 0;
+  const total = subTotal - discount + deliveryFee;
 
   return (
     <div className="mb-20">
@@ -43,7 +46,7 @@ const CartPage = () => {
           <div className="border-[#000000]/10 border-[1px] rounded-[20px] py-6 px-4 flex flex-col items-center lg:col-span-7">
             {cartItem.length &&
               cartItem?.map((item: cartDataItems) => {
-                const { id, title, price, image, count, color, size } = item
+                const { id, title, price, image, count, color, size } = item || {}
                 return (
                   <>
                     <div key={id} className="flex justify-between items-center w-full relative">
@@ -75,17 +78,16 @@ const CartPage = () => {
                                 <span
                                   className="text-black text-[40px] flex"
                                   onClick={() => {
-                                    selectedLimit > 1 &&
-                                      handleLimitChange("decrement")
-                                  }
-                                  }
+                                    count > 1 &&
+                                      handleLimitChange("decrement", item)
+                                  }}
                                 >
                                   -
                                 </span>
-                                <span className="text-4">{selectedLimit}</span>
+                                <span className="text-4">{count}</span>
                                 <span
                                   className="text-black text-[40px]"
-                                  onClick={() => handleLimitChange("increment")}
+                                  onClick={() => handleLimitChange("increment", item)}
                                 >
                                   +
                                 </span>
@@ -113,22 +115,22 @@ const CartPage = () => {
             <div className="flex flex-col gap-5 mt-6">
               <p className="flex justify-between items-center">
                 <span>Subtotal</span>
-                <span>20</span>
+                <span>${subTotal.toFixed(2)}</span>
               </p>
               <p className="flex justify-between items-center">
                 <span>Discount (-20%)</span>
-                <span>20</span>
+                <span className="text-red-500">-${discount.toFixed(2)}</span>
               </p>
               <p className="flex justify-between items-center">
                 <span>Delivery Fee</span>
-                <span>20</span>
+                <span>${deliveryFee.toFixed(2)}</span>
               </p>
             </div>
             <div className="h-[1px] my-6 w-full bg-[#E5E4E7]"></div>
             <div className="">
               <p className="flex justify-between items-center">
                 <span>Total</span>
-                <span>300</span>
+                <span className="font-bold">${total.toFixed(2)}</span>
               </p>
             </div>
             <div className="flex gap-3 w-full my-6 items-center justify-center">
@@ -148,6 +150,7 @@ const CartPage = () => {
               type="button"
               title="Go To Checkout"
               className="text-[#fff] bg-[#000] rounded-[62px] py-3 px-4 min-h-[48px] w-full"
+              onClick={() => { navigate("/checkout") }}
             />
           </div>
           {/* Order summary end */}

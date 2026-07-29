@@ -4,11 +4,11 @@ interface InputProps {
   className?: string;
   placeholder?: string;
   hasPreIcon?: boolean;
-  onchange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
 }
 
 const CustomInput = (props: InputProps) => {
-  const { name, type, className, onchange, placeholder, hasPreIcon } = props;
+  const { name, type, className, onChange, placeholder, hasPreIcon } = props;
   return (
     <div className="inputfield relative">
       {hasPreIcon && (
@@ -37,7 +37,7 @@ const CustomInput = (props: InputProps) => {
             ? className
             : "border border-(--border) rounded-md px-3 py-2 w-full text-(--text) focus:outline-none focus:ring-2 focus:ring-(--accent) focus:border-(--accent)"
         }
-        onChange={onchange}
+        onChange={onChange}
         placeholder={placeholder}
       />
     </div>

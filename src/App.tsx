@@ -1,11 +1,7 @@
 import { Suspense } from "react"
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import Layout from "./components/Layout";
-<<<<<<< Updated upstream
-import { Home, SingleProduct, Shop } from "./routes/LazyRoutes";
-=======
-import { Home, SingleProduct, Shop, PageNotFound, Cart, Login, CreateAccount, NewArrivals, Brands, ContactUs } from "./routes/LazyRoutes";
->>>>>>> Stashed changes
+import { Home, SingleProduct, Shop, PageNotFound, Cart, Checkout, Login, CreateAccount, NewArrivals, Brands, ContactUs } from "./routes/LazyRoutes";
 
 function App() {
   return (
@@ -20,13 +16,10 @@ function App() {
             <Route path="/" element={<Home />} />
             <Route path="/shop" element={<Shop />} />
             <Route path="/product/:id" element={<SingleProduct />} />
-<<<<<<< Updated upstream
-            <Route path="newarrivals" />
-            <Route path="/brands" />
-=======
             <Route path="/newarrivals" element={<NewArrivals />} />
             <Route path="/brands" element={<Brands />} />
             <Route path="/cart" element={<Cart />} />
+            <Route path="/checkout" element={<Checkout />} />
             <Route path="/contact" element={<ContactUs />} />
             <Route path="*" element={<PageNotFound />} />
             <Route path="/login" element={<Login />} />
@@ -34,7 +27,6 @@ function App() {
             {/* Admin routes */}
 
 
->>>>>>> Stashed changes
           </Routes>
         </Suspense>
       </Layout>

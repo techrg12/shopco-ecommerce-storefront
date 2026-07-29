@@ -1,5 +1,5 @@
 const getProducts = async () => {
-    const response = await fetch("../public/products.json")
+    const response = await fetch("/products.json")
     if (!response.ok) {
         throw new Error("No products found")
     }

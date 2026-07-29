@@ -5,7 +5,7 @@ import ProductFilter from "../../common/ProductFilter";
 import { useProducts } from "../../hooks/useProducts";
 
 const Index = () => {
-  const { data, isLoading } = useProducts();
+  const { data } = useProducts();
 
   return (
     <>

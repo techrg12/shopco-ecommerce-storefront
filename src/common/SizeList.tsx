@@ -1,19 +1,11 @@
 import CustomButton from "./CustomButton"
-
-interface size {
-	selectSize: string,
-	handleSizeChange: (title: string) => void,
-	items: {
-		value: string,
-		title: string,
-	}
-}
+import type { Size } from "../types/Common";
 
 const StyleList = ({
 	selectSize,
 	handleSizeChange,
 	items
-}: size) => {
+}: Size) => {
 	const { value } = items
 
 	return (

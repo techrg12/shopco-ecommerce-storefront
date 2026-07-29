@@ -1,9 +1,4 @@
-interface CustomDropdownProps {
-  options?: string[];
-  className?: string;
-  name?: string;
-  onchange?: (e: React.ChangeEvent<HTMLSelectElement>) => void;
-}
+import type { CustomDropdownProps } from "../types/Common";
 
 const CustomDropdown = (props: CustomDropdownProps) => {
   const { options, className, onchange, name } = props;

@@ -1,9 +1,4 @@
-interface ButtonProps {
-  className?: string;
-  type: React.ButtonHTMLAttributes<HTMLButtonElement>["type"];
-  title: string | number | React.ReactNode;
-  onClick?: (e: React.MouseEvent<HTMLButtonElement>) => void | string;
-}
+import type { ButtonProps } from "../types/Common";
 
 const CustomButton = (props: ButtonProps) => {
   const { className, type, title, onClick } = props;

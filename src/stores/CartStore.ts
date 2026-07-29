@@ -1,23 +1,5 @@
 import { create } from "zustand"
-
-interface CartProduct {
-    id: number,
-    title: string,
-    price: number,
-    image: string,
-    count: number,
-    color: string,
-    size: string,
-}
-
-interface CartState {
-    cart: number,
-    addToCart: (count?: number) => void;
-    cartProduct: (data: CartProduct) => void;
-    cartItem: CartProduct[];
-    removeCartProduct: (id: number) => void;
-    updateCartProductCount: (id: number, count: number) => void;
-}
+import type { CartState, CartProduct } from "../types/Products"
 
 const useCartStore = create<CartState>((set) => ({
     cart: 0,

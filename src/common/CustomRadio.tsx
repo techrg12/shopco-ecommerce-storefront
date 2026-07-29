@@ -1,14 +1,6 @@
-interface customRadioProps {
-  name: string,
-  value: string,
-  label?: boolean,
-  labelText?: string,
-  checked?: boolean,
-  onChange: (e: React.ChangeEvent<HTMLInputElement>) => void,
-  className?: string
-}
+import type { CustomRadioProps } from "../types/Common";
 
-const CustomRadio = ({ name, value, checked, onChange, className }: customRadioProps) => {
+const CustomRadio = ({ name, value, checked, onChange, className }: CustomRadioProps) => {
 
   return (
     <>

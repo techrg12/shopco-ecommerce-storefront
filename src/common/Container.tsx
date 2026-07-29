@@ -1,10 +1,4 @@
-import type { ReactNode } from "react";
-
-interface ContainerProps {
-  children: ReactNode;
-  className?: string;
-  style?: React.CSSProperties;
-}
+import type { ContainerProps } from "../types/Common";
 
 const Container: React.FC<ContainerProps> = (props) => {
   const { children, className = "", style } = props;

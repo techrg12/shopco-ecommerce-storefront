@@ -1,10 +1,7 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import type { Props } from "../types/Common";
 
 const queryClient = new QueryClient();
-
-interface Props {
-    children: React.ReactNode
-}
 
 export default function QueryProvider({ children }: Props) {
     return (

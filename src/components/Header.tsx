@@ -6,18 +6,13 @@ import user from "../assets/images/usericon.svg";
 import useCartStore from "../stores/CartStore";
 import { useRef, useState } from "react";
 import { useProducts } from "../hooks/useProducts";
-
-interface productSearch {
-  title: string,
-  id: number
-}
+import type { Product, ProductSearch } from "../types/Products";
 
 const Header = () => {
   const { data } = useProducts();
-
   const timerRef = useRef<number | undefined>(undefined);
   const cartItems = useCartStore((state) => state.cartItem);
-  const [searchQuery, setSearchQuery] = useState<[]>([]);
+  const [searchQuery, setSearchQuery] = useState<Product[]>([]);
 
   const onHandleSearch = (value: string) => {
     if (timerRef.current) {
@@ -31,7 +26,7 @@ const Header = () => {
       }
 
       if (!data) return;
-      const searchProducts = data.filter((items: productSearch) => {
+      const searchProducts = data.filter((items: ProductSearch) => {
         return items.title.toLowerCase().includes(value.toLowerCase());
       });
       setSearchQuery(searchProducts);
@@ -151,7 +146,7 @@ const Header = () => {
           />
           {searchQuery.length > 0 && <div className="absolute left-0 top-12 border-1 rounded-[10px] w-full bg-white p-2">
             {
-              searchQuery.map((items: productSearch) => {
+              searchQuery.map((items: ProductSearch) => {
                 return (
                   <h3 key={items.id}>{items.title}</h3>
                 )

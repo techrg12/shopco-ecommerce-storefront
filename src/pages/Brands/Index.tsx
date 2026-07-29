@@ -1,11 +1,5 @@
 import Container from "../../common/Container";
-
-interface BrandInfo {
-  name: string;
-  tagline: string;
-  image: string;
-  description: string;
-}
+import type { BrandInfo } from "../../types/Products";
 
 const BRANDS_DATA: BrandInfo[] = [
   {

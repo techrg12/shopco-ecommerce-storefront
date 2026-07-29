@@ -11,3 +11,4 @@ export const CreateAccount = lazy(() => import("../pages/Auth/CreateAccount"));
 export const NewArrivals = lazy(() => import("../pages/NewArrivals/Index"));
 export const Brands = lazy(() => import("../pages/Brands/Index"));
 export const ContactUs = lazy(() => import("../pages/ContactUs/Index"));
+export const ComingSoon = lazy(() => import("../pages/ComingSoon/Index"));

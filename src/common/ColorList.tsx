@@ -1,13 +1,5 @@
 import CustomRadio from "./CustomRadio";
-
-interface colorProps {
-    selectColor: string,
-    handleColorChange: (e: React.ChangeEvent<HTMLInputElement>) => void,
-    items: {
-        value: string,
-        name: string
-    }
-}
+import type { colorProps } from "../types/Common";
 
 const ColorList = ({
     selectColor,

@@ -1,11 +1,7 @@
 import Header from "./Header";
 import Footer from "./Footer";
-import type { ReactNode } from "react";
 import { useLocation } from "react-router-dom";
-
-interface LayoutProps {
-  children: ReactNode;
-}
+import type { LayoutProps } from "../types/Common";
 
 const Layout = ({ children }: LayoutProps) => {
   const location = useLocation();

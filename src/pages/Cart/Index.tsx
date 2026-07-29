@@ -3,22 +3,13 @@ import CustomButton from "../../common/CustomButton";
 import CustomInput from "../../common/CustomInput";
 import useCartStore from "../../stores/CartStore";
 import { useNavigate } from "react-router-dom";
-
-interface cartDataItems {
-  id: number,
-  title: string,
-  price: number,
-  image: string,
-  count: number,
-  color: string,
-  size: string
-}
+import type { CartDataItems } from "../../types/Products";
 
 const CartPage = () => {
   const navigate = useNavigate();
   const { cartItem, removeCartProduct, updateCartProductCount } = useCartStore((state) => state);
 
-  const handleLimitChange = (type: string, item: cartDataItems) => {
+  const handleLimitChange = (type: string, item: CartDataItems) => {
     const { id, count } = item
     switch (type) {
       case "increment":
@@ -37,6 +28,41 @@ const CartPage = () => {
   const deliveryFee = 0; // subTotal > 0 ? 15 : 0;
   const total = subTotal - discount + deliveryFee;
 
+  if (cartItem.length === 0) {
+    return (
+      <div className="mb-20 mt-10">
+        <Container>
+          <div className="flex flex-col items-center justify-center py-20 px-4 text-center border border-neutral-100 rounded-[20px] bg-neutral-50/50">
+            <svg
+              className="w-20 h-20 text-neutral-300 mb-6"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={1.5}
+                d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"
+              />
+            </svg>
+            <h2 className="text-2xl font-bold text-black mb-2">Your Cart is Empty</h2>
+            <p className="text-neutral-500 text-sm max-w-sm mb-8 leading-relaxed">
+              Looks like you haven't added any products to your cart yet. Discover our latest collections now.
+            </p>
+            <CustomButton
+              type="button"
+              title="Go To Shop"
+              className="text-[#fff] bg-[#000] rounded-[62px] py-4 px-10 font-semibold hover:bg-neutral-800 transition-colors cursor-pointer"
+              onClick={() => { navigate("/shop"); }}
+            />
+          </div>
+        </Container>
+      </div>
+    );
+  }
+
   return (
     <div className="mb-20">
       <Container>
@@ -44,64 +70,63 @@ const CartPage = () => {
         <div className="grid grid-cols-1 md:grid-cols-1 lg:grid-cols-12 gap-5">
           {/* Cart items start */}
           <div className="border-[#000000]/10 border-[1px] rounded-[20px] py-6 px-4 flex flex-col items-center lg:col-span-7">
-            {cartItem.length &&
-              cartItem?.map((item: cartDataItems) => {
-                const { id, title, price, image, count, color, size } = item || {}
-                return (
-                  <>
-                    <div key={id} className="flex justify-between items-center w-full relative">
-                      <div className="flex items-center gap-4 w-full">
-                        <img src={image} width="124" height="124" className="" />
-                        <div className="flex flex-col w-full">
-                          <h4 className="text-[20px] font-bold text-black">
-                            {title}
-                          </h4>
-                          <p className="text-[14px] my-0.5">
-                            <span className="text-[#000]">Size:</span>{" "}
-                            <span className="text-[#000]/60">{size}</span>
-                          </p>
-                          <p className="text-[14px]">
-                            <span className="text-[#000]">Color:</span>{" "}
-                            <span className="text-[#000]/60">{color}</span>
-                          </p>
-                          <p className="text-5 font-bold text-[#000] mt-[15px]">${price}</p>
-                        </div>
-                        <div className="flex flex-col self-start items-end w-full">
-                          <i
-                            onClick={() => removeCartProduct(Number(id))}
-                            className="absolute top-[10px] fa fa-trash text-[#FF0000]" aria-hidden="true" />
-                          <CustomButton
-                            className={`absolute bottom-0 right-0 w-[170px] bg-[#F0F0F0] text-[#000] px-6 rounded-[62px] h-[46px] flex items-center justify-between`}
-                            type="button"
-                            title={
-                              <div className="flex items-center justify-between w-full">
-                                <span
-                                  className="text-black text-[40px] flex"
-                                  onClick={() => {
-                                    count > 1 &&
-                                      handleLimitChange("decrement", item)
-                                  }}
-                                >
-                                  -
-                                </span>
-                                <span className="text-4">{count}</span>
-                                <span
-                                  className="text-black text-[40px]"
-                                  onClick={() => handleLimitChange("increment", item)}
-                                >
-                                  +
-                                </span>
-                              </div>
-                            }
-                          />
-                        </div>
+            {cartItem.map((item: CartDataItems) => {
+              const { id, title, price, image, count, color, size } = item || {}
+              return (
+                <>
+                  <div key={id} className="flex justify-between items-center w-full relative">
+                    <div className="flex items-center gap-4 w-full">
+                      <img src={image} width="124" height="124" className="" />
+                      <div className="flex flex-col w-full">
+                        <h4 className="text-[20px] font-bold text-black">
+                          {title}
+                        </h4>
+                        <p className="text-[14px] my-0.5">
+                          <span className="text-[#000]">Size:</span>{" "}
+                          <span className="text-[#000]/60">{size}</span>
+                        </p>
+                        <p className="text-[14px]">
+                          <span className="text-[#000]">Color:</span>{" "}
+                          <span className="text-[#000]/60">{color}</span>
+                        </p>
+                        <p className="text-5 font-bold text-[#000] mt-[15px]">${price}</p>
                       </div>
-
+                      <div className="flex flex-col self-start items-end w-full">
+                        <i
+                          onClick={() => removeCartProduct(Number(id))}
+                          className="absolute top-[10px] fa fa-trash text-[#FF0000]" aria-hidden="true" />
+                        <CustomButton
+                          className={`absolute bottom-0 right-0 w-[170px] bg-[#F0F0F0] text-[#000] px-6 rounded-[62px] h-[46px] flex items-center justify-between`}
+                          type="button"
+                          title={
+                            <div className="flex items-center justify-between w-full">
+                              <span
+                                className="text-black text-[40px] flex"
+                                onClick={() => {
+                                  count > 1 &&
+                                    handleLimitChange("decrement", item)
+                                }}
+                              >
+                                -
+                              </span>
+                              <span className="text-4">{count}</span>
+                              <span
+                                className="text-black text-[40px]"
+                                onClick={() => handleLimitChange("increment", item)}
+                              >
+                                +
+                              </span>
+                            </div>
+                          }
+                        />
+                      </div>
                     </div>
-                    <div className="h-[1px] my-6 w-full bg-[#E5E4E7]"></div>
-                  </>
-                )
-              })
+
+                  </div>
+                  <div className="h-[1px] my-6 w-full bg-[#E5E4E7]"></div>
+                </>
+              )
+            })
 
             }
           </div>

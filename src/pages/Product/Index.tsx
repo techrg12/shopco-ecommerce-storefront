@@ -48,15 +48,7 @@ const sizeList = [
   },
 ];
 
-interface SingleProductData {
-  id: number,
-  title: string,
-  price: number,
-  category: string,
-  image: string,
-  rating: number,
-  short_description: string
-}
+import type { Product } from "../../types/Products";
 
 const SingleProduct = () => {
   const { id } = useParams();
@@ -70,12 +62,12 @@ const SingleProduct = () => {
   const [selectSize, setSelectSize] = useState<string>("small");
   const [selectedLimit, setSelectedLimit] = useState<number>(1);
   const [productImage, setProductImage] = useState<string>(parentprod);
-  const [singleProduct, setSingleProduct] = useState<SingleProductData | null>(null);
+  const [singleProduct, setSingleProduct] = useState<Product>();
 
   const { title, image, price, rating, short_description } = singleProduct || {};
 
   const getSingleProduct = () => {
-    const findProduct = data?.find((items) => Number(items.id) === Number(id));
+    const findProduct = data?.find((items: { id: number }) => Number(items.id) === Number(id));
     setSingleProduct(findProduct)
   }
 
@@ -112,8 +104,8 @@ const SingleProduct = () => {
   const addToCartProducts = () => {
     cartProduct({
       id: Number(id),
-      title: title,
-      price: price,
+      title: title || "",
+      price: price || 0,
       image: productImage,
       count: selectedLimit,
       color: selectColor,
@@ -175,7 +167,7 @@ const SingleProduct = () => {
                 <h2 className="text-[40px] font-bold text-black uppercase mb-4">
                   {title}
                 </h2>
-                <StarRating rating={rating} maxstars={5} />
+                <StarRating rating={rating || 0} maxstars={5} />
                 <p className="flex items-center gap-3 mt-[14px]">
                   <span className="text-[32px] font-bold text-black">{price}</span>
                   <span className="text-[32px] line-through font-bold text-black/30">

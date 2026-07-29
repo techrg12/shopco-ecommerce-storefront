@@ -1,11 +1,4 @@
-interface InputProps {
-  name: string;
-  type: string;
-  className?: string;
-  placeholder?: string;
-  hasPreIcon?: boolean;
-  onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
-}
+import type { InputProps } from "../types/Common";
 
 const CustomInput = (props: InputProps) => {
   const { name, type, className, onChange, placeholder, hasPreIcon } = props;

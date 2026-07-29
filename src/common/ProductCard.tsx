@@ -1,17 +1,8 @@
+import type { ProductCardProps } from "../types/Products";
 import StarRating from "./StarRatings"
 import { useNavigate } from "react-router-dom"
 
-interface productProps {
-  items: {
-    id: number,
-    image: string,
-    title: string,
-    rating: number,
-    price: number | string
-  }
-}
-
-const ProductCard = ({ items }: productProps) => {
+const ProductCard = ({ items }: ProductCardProps) => {
   const { id, image, title, rating, price } = items
   const navigate = useNavigate();
   return (

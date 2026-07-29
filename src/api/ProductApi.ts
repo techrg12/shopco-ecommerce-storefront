@@ -1,4 +1,6 @@
-const getProducts = async () => {
+import type { Product } from "../types/Products";
+
+const getProducts = async (): Promise<Product[]> => {
     const response = await fetch("/products.json")
     if (!response.ok) {
         throw new Error("No products found")

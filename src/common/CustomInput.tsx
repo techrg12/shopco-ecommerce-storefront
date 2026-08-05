@@ -1,7 +1,7 @@
 import type { InputProps } from "../types/Common";
 
 const CustomInput = (props: InputProps) => {
-  const { name, type, className, onChange, placeholder, hasPreIcon } = props;
+  const { name, type, className, onChange, placeholder, hasPreIcon, value, error } = props;
   return (
     <div className="inputfield relative">
       {hasPreIcon && (
@@ -30,9 +30,12 @@ const CustomInput = (props: InputProps) => {
             ? className
             : "border border-(--border) rounded-md px-3 py-2 w-full text-(--text) focus:outline-none focus:ring-2 focus:ring-(--accent) focus:border-(--accent)"
         }
+        value={value}
         onChange={onChange}
         placeholder={placeholder}
       />
+
+      {error && <p className="text-red-500 text-sm mt-1">{error}</p>}
     </div>
   );
 };

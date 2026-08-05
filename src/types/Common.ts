@@ -11,16 +11,16 @@ export interface LayoutProps {
 }
 
 export interface Props {
-    children: React.ReactNode
+  children: React.ReactNode
 }
 
 export interface colorProps {
-    selectColor: string,
-    handleColorChange: (e: React.ChangeEvent<HTMLInputElement>) => void,
-    items: {
-        value: string,
-        name: string
-    }
+  selectColor: string,
+  handleColorChange: (e: React.ChangeEvent<HTMLInputElement>) => void,
+  items: {
+    value: string,
+    name: string
+  }
 }
 
 export interface ButtonProps {
@@ -38,11 +38,13 @@ export interface CustomDropdownProps {
 }
 
 export interface InputProps {
-  name: string;
-  type: string;
+  name?: string;
+  type?: string;
   className?: string;
   placeholder?: string;
   hasPreIcon?: boolean;
+  value?: string;
+  error?: string;
   onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
 }
 
@@ -57,12 +59,12 @@ export interface CustomRadioProps {
 }
 
 export interface Size {
-	selectSize: string,
-	handleSizeChange: (title: string) => void,
-	items: {
-		value: string,
-		title: string,
-	}
+  selectSize: string,
+  handleSizeChange: (title: string) => void,
+  items: {
+    value: string,
+    title: string,
+  }
 }
 
 export interface StarRatingProps {

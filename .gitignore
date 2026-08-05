@@ -1,17 +1,13 @@
+# Root .gitignore for monorepo
+
 # Dependencies
-/node_modules
+**/node_modules/
+**/dist/
+**/build/
 /.pnp
 .pnp.js
-interview_roadmap.md
 
-# Testing
-/coverage
-
-# Production Build
-/build
-/dist
-
-# Development / Local environment variables
+# Local environment variables
 .env
 .env.local
 .env.development.local

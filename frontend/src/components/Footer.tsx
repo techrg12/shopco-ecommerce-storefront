@@ -37,6 +37,7 @@ const Footer = () => {
               type="text"
               name="email"
               placeholder="Enter your email address"
+              value={inputValue.email}
               onChange={(e) => handleFormChange(e)}
               className="bg-white text-[14px] md:text-[16px] px-4 py-3 rounded-[62px] md:w-[349px] w-full"
             />

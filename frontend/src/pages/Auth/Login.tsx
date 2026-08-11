@@ -1,11 +1,32 @@
-import React from "react";
 import { Link } from "react-router-dom";
-import authBanner from "../../assets/images/auth_banner.png";
 import AuthBanner from "./AuthBanner";
+import SocialLogin from "./SocialLogin";
+import ControlledInput from "../../common/ControlledInput";
+import { useForm } from "react-hook-form";
+import type { LoginFormValues } from "../../types/Form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { loginAccountSchema } from "../../schemas/AuthSchema";
+import ControlledCheckbox from "../../common/ControlledCheckbox";
+import CustomButton from "../../common/CustomButton";
 
 const Login = () => {
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
+
+  const {
+    handleSubmit,
+    control,
+    formState: { errors }
+  } = useForm({
+    mode: "onChange",
+    defaultValues: {
+      email: "",
+      password: "",
+      remember_me: false
+    },
+    resolver: zodResolver(loginAccountSchema)
+  })
+
+  const onSubmit = (data: LoginFormValues) => {
+    console.log(data, "dataxxx")
   };
 
   return (
@@ -28,93 +49,49 @@ const Login = () => {
             </div>
 
             {/* Social Logins (Rounded style matching Shop.co logo search style) */}
-            <div className="grid grid-cols-2 gap-4 mb-8">
-              <button
-                type="button"
-                className="flex items-center justify-center gap-2.5 px-4 py-3.5 border border-neutral-200 rounded-full hover:bg-neutral-50 active:scale-[0.98] transition-all cursor-pointer font-medium text-sm text-neutral-800"
-              >
-                <svg className="w-5 h-5" viewBox="0 0 24 24">
-                  <path
-                    fill="#EA4335"
-                    d="M12.24 10.285V14.4h6.887c-.275 1.565-1.88 4.604-6.887 4.604-4.33 0-7.859-3.578-7.859-8s3.529-8 7.859-8c2.46 0 4.105 1.025 5.047 1.926l3.227-3.107C18.422 2.064 15.652 1 12.24 1c-6.076 0-11 4.924-11 11s4.924 11 11 11c6.34 0 10.557-4.46 10.557-10.74 0-.72-.08-1.272-.176-1.785H12.24z"
-                  />
-                </svg>
-                Google
-              </button>
-              <button
-                type="button"
-                className="flex items-center justify-center gap-2.5 px-4 py-3.5 border border-neutral-200 rounded-full hover:bg-neutral-50 active:scale-[0.98] transition-all cursor-pointer font-medium text-sm text-neutral-800"
-              >
-                <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 4.17c.66-.81 1.11-1.93.99-3.06-.96.04-2.13.64-2.82 1.45-.6.7-1.13 1.84-.99 2.94.12.02.24.03.36.03.9 0 2.02-.55 2.46-1.36z" />
-                </svg>
-                Apple
-              </button>
-            </div>
-
-            {/* Divider */}
-            <div className="relative flex items-center justify-center my-6">
-              <div className="absolute inset-0 flex items-center">
-                <div className="w-full border-t border-neutral-100"></div>
-              </div>
-              <span className="relative px-4 text-xs font-semibold uppercase tracking-wider text-neutral-400 bg-white">
-                Or sign in with email
-              </span>
-            </div>
+            <SocialLogin usePage="login" />
 
             {/* Form */}
-            <form onSubmit={handleSubmit} className="space-y-5">
-              <div>
-                <label className="text-sm font-semibold text-neutral-800 mb-2 block px-1">
-                  Email Address
-                </label>
-                <input
-                  type="email"
-                  placeholder="Enter your email"
-                  className="w-full px-5 py-3.5 bg-[#F0F0F0] border-0 rounded-full text-black placeholder-neutral-400 focus:outline-none focus:ring-1 focus:ring-black transition-all duration-200 text-sm"
-                  required
-                />
-              </div>
-
-              <div>
-                <label className="text-sm font-semibold text-neutral-800 mb-2 block px-1">
-                  Password
-                </label>
-                <input
-                  type="password"
-                  placeholder="Enter your password"
-                  className="w-full px-5 py-3.5 bg-[#F0F0F0] border-0 rounded-full text-black placeholder-neutral-400 focus:outline-none focus:ring-1 focus:ring-black transition-all duration-200 text-sm"
-                  required
-                />
-              </div>
+            <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
+              <ControlledInput
+                type="text"
+                name="email"
+                control={control}
+                label="Enter your email"
+                placeholder="email address"
+                errors={errors}
+              />
+              <ControlledInput
+                type="password"
+                name="password"
+                control={control}
+                label="Enter your password"
+                placeholder="password"
+                errors={errors}
+              />
 
               {/* Remember Me & Forgot Password */}
               <div className="flex items-center justify-between pt-1 px-1">
-                <label className="flex items-center gap-2 cursor-pointer group">
-                  <input
-                    type="checkbox"
-                    className="w-4 h-4 rounded border-neutral-300 text-black focus:ring-black accent-black cursor-pointer"
-                  />
-                  <span className="text-sm font-medium text-neutral-600 group-hover:text-black transition-colors select-none">
-                    Remember me
-                  </span>
-                </label>
-                <a
-                  href="#forgot"
-                  onClick={(e) => e.preventDefault()}
+                <ControlledCheckbox
+                  name="remember_me"
+                  control={control}
+                  label="Remember me"
+                  errors={errors}
+                />
+                <Link
+                  to="/forgot-password"
                   className="text-sm font-semibold text-neutral-600 hover:text-black hover:underline transition-colors"
                 >
                   Forgot Password?
-                </a>
+                </Link>
               </div>
 
               {/* Submit Button */}
-              <button
+              <CustomButton
                 type="submit"
+                title="Sign In"
                 className="w-full py-4 bg-black hover:bg-neutral-800 text-white font-bold rounded-full transition-all duration-200 active:scale-[0.98] shadow-md hover:shadow-lg mt-6 cursor-pointer text-sm"
-              >
-                Sign In
-              </button>
+              />
             </form>
 
             {/* Footer text */}

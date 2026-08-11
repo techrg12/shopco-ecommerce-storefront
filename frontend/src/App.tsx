@@ -1,7 +1,7 @@
 import { Suspense } from "react"
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import Layout from "./components/Layout";
-import { Home, SingleProduct, Shop, PageNotFound, Cart, Checkout, Login, CreateAccount, NewArrivals, Brands, ContactUs, ComingSoon } from "./routes/LazyRoutes";
+import { Home, SingleProduct, Shop, PageNotFound, Cart, Checkout, Login, CreateAccount, ForgotPassword, NewArrivals, Brands, ContactUs, ComingSoon } from "./routes/LazyRoutes";
 
 function App() {
   return (
@@ -43,6 +43,7 @@ function App() {
             <Route path="*" element={<PageNotFound />} />
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<CreateAccount />} />
+            <Route path="/forgot-password" element={<ForgotPassword />} />
             {/* Admin routes */}
           </Routes>
         </Suspense>

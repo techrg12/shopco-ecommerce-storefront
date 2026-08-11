@@ -5,7 +5,7 @@ import type { LayoutProps } from "../types/Common";
 
 const Layout = ({ children }: LayoutProps) => {
   const location = useLocation();
-  const isAuthPage = ["/login", "/register"].includes(location.pathname);
+  const isAuthPage = ["/login", "/register", "/forgot-password"].includes(location.pathname);
 
   return (
     <div className="w-full min-h-screen flex flex-col">

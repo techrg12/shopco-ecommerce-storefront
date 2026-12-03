@@ -1,52 +1,31 @@
 import produc1 from "../../assets/images/product1.png";
 import produc2 from "../../assets/images/product2.png";
 import produc3 from "../../assets/images/product3.png";
-import parentprod from "../../assets/images/parentprod.png";
 import Container from "../../common/Container";
 import StarRating from "../../common/StarRatings";
 import { useEffect, useMemo, useState } from "react";
 import CustomButton from "../../common/CustomButton";
+import Breadcrumbs from "../../common/Breadcrumbs";
+import QuantityStepper from "../../common/QuantityStepper";
+import SectionHeading from "../../common/SectionHeading";
+import ProductCardSkeleton from "../../common/ProductCardSkeleton";
+import { ArrowRight, Check, RotateCcw, ShieldCheck, ShoppingBag, Truck } from "lucide-react";
 import SingleProdTab from "./SingleProdTab";
 import ColorList from "../../common/ColorList";
 import SizeList from "../../common/SizeList";
 import { useProducts } from "../../hooks/useProducts";
 import ProductCard from "../../common/ProductCard";
 import useCartStore from "../../stores/CartStore";
-import { useNavigate, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
+import { toast } from "sonner";
+import WishlistButton from "../../common/WishlistButton";
+import RecentlyViewed from "../../common/RecentlyViewed";
+import { useRecentlyViewedStore } from "../../stores/useRecentlyViewedStore";
+import { getColorName } from "../../utils/colors";
+import { toSlug } from "../../utils/productFilters";
 
-const colorsList = [
-  {
-    value: "brown",
-    name: "brown",
-  },
-  {
-    value: "red",
-    name: "red",
-  },
-  {
-    value: "green",
-    name: "green",
-  },
-];
-
-const sizeList = [
-  {
-    title: "Small",
-    value: "small",
-  },
-  {
-    title: "Medium",
-    value: "medium",
-  },
-  {
-    title: "Large",
-    value: "large",
-  },
-  {
-    title: "X-Large",
-    value: "X-large",
-  },
-];
+const DEFAULT_COLORS = ["#000000"];
+const DEFAULT_SIZES = ["Small", "Medium", "Large", "X-Large"];
 
 import type { Product } from "../../types/Products";
 
@@ -58,33 +37,39 @@ const SingleProduct = () => {
   );
 
   const { data, isLoading } = useProducts();
-  const [selectColor, setSelectColor] = useState<string>("brown");
-  const [selectSize, setSelectSize] = useState<string>("small");
+  const addRecentlyViewed = useRecentlyViewedStore((state) => state.addRecentlyViewed);
+  const [selectColor, setSelectColor] = useState<string>("");
+  const [selectSize, setSelectSize] = useState<string>("");
   const [selectedLimit, setSelectedLimit] = useState<number>(1);
-  const [productImage, setProductImage] = useState<string>(parentprod);
+  const [productImage, setProductImage] = useState<string>("");
   const [singleProduct, setSingleProduct] = useState<Product>();
 
-  const { title, image, price, rating, short_description } = singleProduct || {};
-
-  const getSingleProduct = () => {
-    const findProduct = data?.find((items: { id: number }) => Number(items.id) === Number(id));
-    setSingleProduct(findProduct)
-  }
+  const { title, image, price, rating, short_description, category } = singleProduct || {};
+  const colorsList = (singleProduct?.colors?.length ? singleProduct.colors : DEFAULT_COLORS).map((hex) => ({ value: hex, name: "color" }));
+  const sizeList = (singleProduct?.sizes?.length ? singleProduct.sizes : DEFAULT_SIZES).map((size) => ({ title: size, value: size }));
+  const activeImage = productImage || image;
+  const originalPrice = price ? Math.round(price / 0.6) : 0;
+  const galleryImages = [image, produc1, produc2, produc3].filter(Boolean) as string[];
 
   useEffect(() => {
-    getSingleProduct();
-  }, [id])
+    const findProduct = data?.find((items) => Number(items.id) === Number(id));
+    setSingleProduct(findProduct);
+    setProductImage("");
+    setSelectedLimit(1);
+    setSelectColor(findProduct?.colors?.[0] ?? DEFAULT_COLORS[0]);
+    setSelectSize(findProduct?.sizes?.[0] ?? DEFAULT_SIZES[0]);
+    if (findProduct) addRecentlyViewed(findProduct.id);
+  }, [id, data, addRecentlyViewed])
 
   const handleColorCHange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setSelectColor(e.target.value);
   };
 
   const handleSizeChange = (size: string) => {
-    setSelectSize(size.toLowerCase());
+    setSelectSize(size);
   };
 
   const handleImageChange = (imageSrc: string) => {
-    id
     setProductImage(imageSrc);
   };
 
@@ -106,18 +91,22 @@ const SingleProduct = () => {
       id: Number(id),
       title: title || "",
       price: price || 0,
-      image: productImage,
+      image: activeImage || "",
       count: selectedLimit,
       color: selectColor,
       size: selectSize,
     })
     addToCart(selectedLimit);
+    toast.success("Added to cart", {
+      description: `${title} · ${selectSize} · ${getColorName(selectColor)}`,
+      action: { label: "View cart", onClick: () => navigate("/cart") },
+    });
   }
 
   const randomProducts = useMemo(() => {
     if (!data) return [];
-    return [...data].sort(() => Math.random() - 0.5).slice(0, 4);
-  }, [data]);
+    return data.filter((product) => product.id !== Number(id)).sort(() => Math.random() - 0.5).slice(0, 4);
+  }, [data, id]);
 
   const redirectToCart = () => {
     navigate("/cart");
@@ -128,174 +117,176 @@ const SingleProduct = () => {
   }
 
   return (
-    <>
-      <Container>
-        <div className="">
-          {/* Top section start */}
-          <div className="mt-9 flex gap-10">
-            <div className="flex gap-[14px]">
-              <div className="flex flex-col justify-between ">
-                <img
-                  src={produc3}
-                  alt=""
-                  className="max-w-[152px] h-[168px]"
-                  onClick={() => handleImageChange(parentprod)}
-                />
-                <img
-                  src={produc1}
-                  alt=""
-                  className="max-w-[152px] h-[168px]"
-                  onClick={() => handleImageChange(produc1)}
-                />
-                <img
-                  src={produc2}
-                  alt=""
-                  className="max-w-[152px] h-[168px]"
-                  onClick={() => handleImageChange(produc2)}
-                />
-              </div>
-              <div className="flex-1 h-full object-cover w-[444px] rounded-[20px]">
-                <img
-                  src={image}
-                  alt=""
-                  className="h-full max-w-[444px]"
-                />
-              </div>
-            </div>
-            <div className="flex flex-col">
-              <div className="flex flex-col mb-6">
-                <h2 className="text-[40px] font-bold text-black uppercase mb-4">
-                  {title}
-                </h2>
-                <StarRating rating={rating || 0} maxstars={5} />
-                <p className="flex items-center gap-3 mt-[14px]">
-                  <span className="text-[32px] font-bold text-black">{price}</span>
-                  <span className="text-[32px] line-through font-bold text-black/30">
-                    $300
-                  </span>
-                  <span className="text-[#FF3333] text-4 bg-[#FF3333]/10 px-2 py-2 rounded-[62px]">
-                    -40%
-                  </span>
-                </p>
-                <p className="mt-5 text-4 text-[#000000]/60">
-                  {short_description}
-                </p>
-              </div>
+    <Container className="pt-8">
+      <Breadcrumbs
+        items={[
+          { label: "Home", to: "/" },
+          { label: "Shop", to: "/shop" },
+          ...(category ? [{ label: category, to: `/shop?category=${toSlug(category)}` }] : []),
+          { label: title || "Product" },
+        ]}
+      />
 
-              {/* choose color section */}
-
-              <div className="pt-[24px] pb-[16px] border-b-[1px] border-t-[1px] border-[#000]/10">
-                <p className="text-4 text-[#000000]/60 mb-4">Select Color:</p>
-                <span className="flex gap-4">
-                  {colorsList.map((items) => {
-                    return (
-                      <ColorList
-                        items={items}
-                        selectColor={selectColor}
-                        handleColorChange={handleColorCHange}
-                      />
-                    );
-                  })}
-                </span>
-              </div>
-
-              {/* choose size section */}
-
-              <div className="pt-6 pb-4 border-b-[1px] border-[#000]/10">
-                <p className="text-4 text-[#000000]/60 mb-4">Choose Size:</p>
-                <span className="flex gap-4">
-                  {sizeList.map((items) => {
-                    return (
-                      <SizeList
-                        items={items}
-                        selectSize={selectSize}
-                        handleSizeChange={handleSizeChange}
-                      />
-                    );
-                  })}
-                </span>
-              </div>
-
-              {/* Add to cart button section */}
-
-              <div className="pt-[24px] border-[#000]/10">
-                <span className="flex gap-5">
-                  <CustomButton
-                    className={`w-[170px] bg-[#F0F0F0] text-[#000] px-6 rounded-[62px] h-[46px] flex items-center justify-between`}
-                    type="button"
-                    title={
-                      <div className="flex items-center justify-between w-full">
-                        <span
-                          className="text-black text-[40px] flex"
-                          onClick={() => {
-                            selectedLimit > 1 &&
-                              handleLimitChange("decrement")
-                          }
-                          }
-                        >
-                          -
-                        </span>
-                        <span className="text-4">{selectedLimit}</span>
-                        <span
-                          className="text-black text-[40px]"
-                          onClick={() => handleLimitChange("increment")}
-                        >
-                          +
-                        </span>
-                      </div>
-                    }
-                  />
-                  {
-                    !checkProductInCart() ?
-                      <CustomButton
-                        className={`px-6 bg-[#000] rounded-[62px] h-[46px] w-100 text-[#fff] flex items-center justify-center`}
-                        type="button"
-                        title="Add to Cart"
-                        onClick={() => addToCartProducts()}
-                      />
-                      :
-                      <CustomButton
-                        className={`px-6 bg-[#000] rounded-[62px] h-[46px] w-100 text-[#fff] flex items-center justify-center`}
-                        type="button"
-                        title="Go to Cart"
-                        onClick={() => redirectToCart()}
-                      />
-                  }
-                </span>
-              </div>
-            </div>
+      {/* Top section start */}
+      <div className="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-14">
+        {/* Gallery */}
+        <div className="flex flex-col-reverse gap-3 md:flex-row md:gap-4">
+          <div className="no-scrollbar -m-1 flex gap-3 overflow-x-auto p-1 md:w-[128px] md:shrink-0 md:flex-col md:overflow-visible">
+            {galleryImages.map((src, index) => {
+              const isActive = activeImage === src;
+              return (
+                <button
+                  key={`${src}-${index}`}
+                  type="button"
+                  onClick={() => handleImageChange(src)}
+                  className={`aspect-square w-20 shrink-0 overflow-hidden rounded-2xl bg-mist transition-all md:w-full ${isActive ? "ring-2 ring-ink ring-offset-2 ring-offset-paper" : "opacity-70 hover:opacity-100"}`}
+                  aria-label={`View image ${index + 1}`}
+                  aria-pressed={isActive}
+                >
+                  <img src={src} alt="" className="size-full object-cover" />
+                </button>
+              );
+            })}
           </div>
-          {/* Top section end */}
-
-          {/* bottom tabs section start */}
-          <div className="mt-[80px]">
-            <div className="flex gap-[24px]">
-              <SingleProdTab />
-            </div>
-          </div>
-          {/* bottom tabs section end */}
-
-          {/* Related Products section start */}
-
-          <div className="mb-[78px]">
-            <h2 className="text-[40px] font-bold text-black uppercase mb-[54px] text-center">
-              You might also like
-            </h2>
-            {isLoading ? (
-              "Loading..."
+          <div className="relative aspect-[4/5] flex-1 overflow-hidden rounded-4xl bg-mist">
+            {activeImage ? (
+              <img key={activeImage} src={activeImage} alt={title} className="size-full object-cover" />
             ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-                {randomProducts?.map((item) => (
-                  <ProductCard items={item} key={item.id} />
-                ))}
-              </div>
+              <div className="skeleton size-full rounded-4xl" />
+            )}
+            <span className="absolute top-4 left-4 rounded-full bg-accent px-3 py-1 text-xs font-semibold text-snow">
+              -40%
+            </span>
+          </div>
+        </div>
+
+        {/* Details */}
+        <div className="flex flex-col">
+          {category && <p className="eyebrow mb-3">{category}</p>}
+          <h1 className="display-title text-4xl leading-[1.02] md:text-5xl">
+            {title}
+          </h1>
+          <div className="mt-4">
+            <StarRating rating={rating || 0} maxstars={5} showRating />
+          </div>
+          <p className="mt-6 flex flex-wrap items-center gap-3">
+            <span className="font-display text-4xl font-bold tabular-nums">${price}</span>
+            {originalPrice > 0 && (
+              <span className="font-display text-2xl font-bold text-ink/30 tabular-nums line-through">
+                ${originalPrice}
+              </span>
+            )}
+            <span className="rounded-full bg-accent-soft px-3 py-1 text-sm font-medium text-accent">
+              Save 40%
+            </span>
+          </p>
+          <p className="mt-6 text-[15px] leading-relaxed text-muted">
+            {short_description}
+          </p>
+
+          {/* choose color section */}
+          <div className="mt-8 border-t border-line pt-6">
+            <p className="mb-4 text-sm">
+              <span className="text-muted">Color:</span>{" "}
+              <span className="font-medium">{getColorName(selectColor)}</span>
+            </p>
+            <div className="flex flex-wrap gap-3">
+              {colorsList.map((items) => {
+                return (
+                  <ColorList
+                    key={items.value}
+                    items={items}
+                    selectColor={selectColor}
+                    handleColorChange={handleColorCHange}
+                  />
+                );
+              })}
+            </div>
+          </div>
+
+          {/* choose size section */}
+          <div className="mt-6 border-t border-line pt-6">
+            <div className="mb-4 flex items-center justify-between text-sm">
+              <p>
+                <span className="text-muted">Size:</span>{" "}
+                <span className="font-medium">{selectSize}</span>
+              </p>
+              <Link to="/coming-soon" className="text-muted underline underline-offset-4 hover:text-ink">Size guide</Link>
+            </div>
+            <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
+              {sizeList.map((items) => {
+                return (
+                  <SizeList
+                    key={items.value}
+                    items={items}
+                    selectSize={selectSize}
+                    handleSizeChange={handleSizeChange}
+                  />
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Add to cart button section */}
+          <div className="mt-8 flex gap-3 border-t border-line pt-6">
+            <QuantityStepper
+              value={selectedLimit}
+              onDecrement={() => selectedLimit > 1 && handleLimitChange("decrement")}
+              onIncrement={() => handleLimitChange("increment")}
+            />
+            {
+              !checkProductInCart() ?
+                <CustomButton
+                  className="btn btn-primary flex-1"
+                  type="button"
+                  title={<><ShoppingBag className="size-[18px]" /> Add to Cart</>}
+                  onClick={() => addToCartProducts()}
+                />
+                :
+                <CustomButton
+                  className="btn flex-1 bg-success text-snow hover:bg-success/90"
+                  type="button"
+                  title={<><Check className="size-[18px]" /> In cart, go to cart <ArrowRight className="size-4" /></>}
+                  onClick={() => redirectToCart()}
+                />
+            }
+            {singleProduct && (
+              <WishlistButton
+                productId={singleProduct.id}
+                productTitle={singleProduct.title}
+                className="btn btn-outline size-12 shrink-0 px-0"
+              />
             )}
           </div>
 
-          {/* Related Products section end */}
+          <ul className="mt-6 grid gap-3 rounded-3xl bg-mist p-5 text-sm sm:grid-cols-3">
+            <li className="flex items-center gap-2.5"><Truck className="size-[18px] shrink-0" /> Free delivery over $100</li>
+            <li className="flex items-center gap-2.5"><RotateCcw className="size-[18px] shrink-0" /> 30-day returns</li>
+            <li className="flex items-center gap-2.5"><ShieldCheck className="size-[18px] shrink-0" /> Secure checkout</li>
+          </ul>
         </div>
-      </Container>
-    </>
+      </div>
+      {/* Top section end */}
+
+      {/* bottom tabs section */}
+      <div className="mt-20">
+        <SingleProdTab />
+      </div>
+
+      {/* Related Products section */}
+      <section className="mt-20">
+        <SectionHeading eyebrow="Recommended" title="You might also like" />
+        <div className="grid grid-cols-2 gap-x-4 gap-y-10 md:gap-x-6 lg:grid-cols-4">
+          {isLoading
+            ? Array.from({ length: 4 }).map((_, index) => <ProductCardSkeleton key={index} />)
+            : randomProducts?.map((item) => (
+              <ProductCard items={item} key={item.id} />
+            ))}
+        </div>
+      </section>
+
+      <RecentlyViewed excludeId={singleProduct?.id} className="mt-20" />
+    </Container>
   );
 };
 

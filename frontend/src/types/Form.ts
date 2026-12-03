@@ -30,3 +30,27 @@ export interface ControlledInputProps<T extends FieldValues> {
 export interface ForgotPasswordFormValues {
   email: string
 }
+export interface CheckoutFormValues {
+  firstName: string;
+  lastName: string;
+  email: string;
+  address: string;
+  city: string;
+  zipCode: string;
+}
+
+export interface ContactFormValues {
+  name: string;
+  email: string;
+  subject: string;
+  message: string;
+}
+
+export interface AddressFormValues {
+  label: string;
+  street: string;
+  city: string;
+  state: string;
+  zipCode: string;
+  country: string;
+}

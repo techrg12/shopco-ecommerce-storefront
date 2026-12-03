@@ -1,4 +1,5 @@
-import CustomButton from "../../common/CustomButton";
+import { ArrowRight, ArrowUpRight, BadgeCheck, RotateCcw, ShieldCheck, Truck } from "lucide-react";
+import { Link } from "react-router-dom";
 import Banner from "./Banner";
 import brand from "../../assets/images/barnd.png";
 import brand1 from "../../assets/images/barnd1.png";
@@ -6,51 +7,52 @@ import brand2 from "../../assets/images/barnd2.png";
 import brand3 from "../../assets/images/barnd3.png";
 import brand4 from "../../assets/images/barnd4.png";
 import Container from "../../common/Container";
-import image7 from "../../assets/images/image7.png";
-import image8 from "../../assets/images/image8.png";
-import image9 from "../../assets/images/image9.png";
-import image10 from "../../assets/images/image10.png";
 import StarRating from "../../common/StarRatings";
 import category1 from "../../assets/images/category1.png"
 import category2 from "../../assets/images/category2.png"
 import category3 from "../../assets/images/category3.png"
 import category4 from "../../assets/images/category4.png"
 import ProductCard from "../../common/ProductCard";
-import { useNavigate } from "react-router-dom";
+import SectionHeading from "../../common/SectionHeading";
+import ProductCardSkeleton from "../../common/ProductCardSkeleton";
+import RecentlyViewed from "../../common/RecentlyViewed";
+import { useProducts } from "../../hooks/useProducts";
+import { sortProducts } from "../../utils/productFilters";
+import { useMemo } from "react";
+
+const brands = [
+  { src: brand, alt: "Versace" },
+  { src: brand4, alt: "Zara" },
+  { src: brand2, alt: "Gucci" },
+  { src: brand1, alt: "Prada" },
+  { src: brand3, alt: "Calvin Klein" },
+];
+
+const dressStyles = [
+  { label: "Casual", image: category1, to: "/shop?style=casual", span: "lg:col-span-1" },
+  { label: "Partywear", image: category3, to: "/shop?style=party", span: "lg:col-span-2" },
+  { label: "Formal", image: category2, to: "/shop?style=formal", span: "lg:col-span-2" },
+  { label: "Gym", image: category4, to: "/shop?style=gym", span: "lg:col-span-1" },
+];
+
+const perks = [
+  { icon: Truck, title: "Free delivery", text: "On all orders over $100" },
+  { icon: RotateCcw, title: "30-day returns", text: "Hassle-free exchanges" },
+  { icon: ShieldCheck, title: "Secure checkout", text: "Encrypted payments" },
+];
+
+const ViewAllLink = ({ to }: { to: string }) => (
+  <Link to={to} className="btn btn-outline group">
+    View all
+    <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+  </Link>
+);
 
 const Home = () => {
-  const navigate = useNavigate();
-
-  const prodData = [
-    {
-      id: 1,
-      image: image7,
-      title: "T-SHIRT WITH TAPE DETAILS",
-      price: 120,
-      rating: 4.5
-    },
-    {
-      id: 2,
-      image: image8,
-      title: "SKINNY FIT JEANS",
-      price: 240,
-      rating: 3.5
-    },
-    {
-      id: 3,
-      image: image9,
-      title: "CHECKERED SHIRT",
-      price: 180,
-      rating: 4.5
-    },
-    {
-      id: 4,
-      image: image10,
-      title: "SLEEVE STRIPED T-SHIRT",
-      price: 130,
-      rating: 5
-    },
-  ]
+  const { data = [], isLoading } = useProducts();
+  const newArrivals = useMemo(() => sortProducts(data, "newest").slice(0, 4), [data]);
+  const topSelling = useMemo(() => sortProducts(data, "rating").slice(0, 4), [data]);
+  const skeletons = Array.from({ length: 4 }).map((_, index) => <ProductCardSkeleton key={index} />);
 
   const userComments = [
     {
@@ -73,102 +75,135 @@ const Home = () => {
 
   return (
     <>
-      <div className="mainBanner">
-        <Banner />
-      </div>
-      <div className="bg-black">
-        <Container className="h-[146px] md:h-[122px] flex items-center flex-wrap gap-3 justify-evenly md:justify-between ">
-          <img src={brand} alt="Brand" className="h-[23.25px] w-[116.44px] md:h-[33.16px] md:w-[166.48px]" />
-          <img src={brand4} alt="Brand" className="h-[26.63px] w-[63.81px] md:h-[38px] md:w-[91px]" />
-          <img src={brand2} alt="Brand" className="h-[25.24px] w-[109.39px] md:h-[36px] md:w-[156px]" />
-          <img src={brand1} alt="Brand" className="w-[134px] h-[21.75px] md:h-[33.35px] md:w-[206px]" />
-          <img src={brand3} alt="Brand" className="h-[20.47px] w-[127px] md:h-[33.16px] md:w-[166.48px]" />
-        </Container>
-      </div>
+      <Banner />
+
+      {/* Brand marquee */}
+      <Container className="mt-4">
+        <div className="light-scope group relative overflow-hidden rounded-3xl bg-ink py-8 md:py-10">
+          <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-24 bg-gradient-to-r from-ink to-transparent" />
+          <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-24 bg-gradient-to-l from-ink to-transparent" />
+          <div className="flex w-max animate-marquee items-center group-hover:[animation-play-state:paused]">
+            {[...brands, ...brands].map((item, index) => (
+              <img
+                key={`${item.alt}-${index}`}
+                src={item.src}
+                alt={index < brands.length ? item.alt : ""}
+                aria-hidden={index >= brands.length}
+                className="mx-10 h-6 w-auto opacity-90 md:mx-16 md:h-8"
+              />
+            ))}
+          </div>
+        </div>
+      </Container>
 
       {/* New Arrival section */}
-      <div className="pt-18 pb-16 border-b-[1px] border-[#E5E4E7] ">
-        <Container className="flex justify-center  items-center flex-col" >
-          <h2 className="text-[32px] md:text-[48px] font-bold text-black mb-[55px]">NEW ARRIVALS</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-            {prodData.map((item) => (
+      <section className="py-20 md:py-24">
+        <Container>
+          <SectionHeading eyebrow="Just dropped" title="New Arrivals" action={<ViewAllLink to="/newarrivals" />} />
+          <div className="grid grid-cols-2 gap-x-4 gap-y-10 md:gap-x-6 lg:grid-cols-4">
+            {isLoading ? skeletons : newArrivals.map((item) => (
               <ProductCard items={item} key={item.id} />
-            ))
-            }
-
+            ))}
           </div>
-          <CustomButton
-            className="px-[54px] py-[16px] w-[218px] mt-9  border-[1px] border-black rounded-[62px]"
-            title="View All"
-            type="button"
-            onClick={() => { navigate("/shop"); }}
-          />
         </Container>
-      </div >
+      </section>
 
       {/* Top Selling section */}
-      <div className="pt-18 pb-16 border-b-[1px] border-[#E5E4E7] ">
-        <Container className="flex justify-center  items-center flex-col" >
-          <h2 className="text-[32px] md:text-[48px] font-bold text-black mb-[55px]">TOP SELLING</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-            {prodData.map((item) => (
-              <ProductCard items={item} key={item.id} />
-            ))
-            }
-          </div>
-          <CustomButton
-            className="px-[54px] py-[16px] w-[218px] mt-9  border-[1px] border-black rounded-[62px]"
-            title="View All"
-            type="button"
-            onClick={() => { navigate("/shop"); }}
-          />
-        </Container>
-      </div >
-
-      {/* BROWSE BY DRESS STYLE */}
-      <div className="pt-18 pb-16 ">
+      <section className="border-t border-line py-20 md:py-24">
         <Container>
-          <div className="px-6 md:px-16 flex justify-center pt-[40px] md:pt-[80px] pb-[76px] flex-col bg-[#F0F0F0] rounded-[40px]">
-            <h2 className="text-[32px] md:text-[48px] font-bold text-black mb-[64px] text-center leading-[36px]">BROWSE BY DRESS STYLE</h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-              <div className="relative bg-no-repeat bg-cover min-h-[289px] w-full lg:col-span-1 cursor-pointer hover:scale-[1.02] transition-transform duration-300" style={{ backgroundImage: `url(${category1})` }} onClick={() => { navigate('/shop?style=casual') }}>
-                <span className="absolute top-[25px] left-[36px] text-[24px] md:text-[36px] font-bold text-black">Casual</span>
-              </div>
-              <div className="relative bg-no-repeat bg-cover min-h-[289px] w-full lg:col-span-2 cursor-pointer hover:scale-[1.02] transition-transform duration-300" style={{ backgroundImage: `url(${category3})` }} onClick={() => { navigate('/shop?style=party') }}>
-                <span className="absolute top-[25px] left-[36px] text-[24px] md:text-[36px] font-bold text-black">Partywear</span>
-              </div>
-              <div className="relative bg-no-repeat bg-cover min-h-[289px] w-full lg:col-span-2 cursor-pointer hover:scale-[1.02] transition-transform duration-300" style={{ backgroundImage: `url(${category2})` }} onClick={() => { navigate('/shop?style=formal') }}>
-                <span className="absolute top-[25px] left-[36px] text-[24px] md:text-[36px] font-bold text-black">Formal</span>
-              </div>
-              <div className="relative bg-no-repeat bg-cover min-h-[289px] w-full lg:col-span-1 cursor-pointer hover:scale-[1.02] transition-transform duration-300" style={{ backgroundImage: `url(${category4})` }} onClick={() => { navigate('/shop?style=gym') }}>
-                <span className="absolute top-[25px] left-[36px] text-[24px] md:text-[36px] font-bold text-black">Gym</span>
-              </div>
+          <SectionHeading eyebrow="Customer favourites" title="Top Selling" action={<ViewAllLink to="/shop?sort=rating" />} />
+          <div className="grid grid-cols-2 gap-x-4 gap-y-10 md:gap-x-6 lg:grid-cols-4">
+            {isLoading ? skeletons : topSelling.map((item) => (
+              <ProductCard items={item} key={item.id} />
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      {/* Browse by dress style */}
+      <section className="pb-20 md:pb-24">
+        <Container>
+          <div className="rounded-5xl bg-mist px-4 py-12 sm:px-8 md:px-14 md:py-16">
+            <SectionHeading
+              align="center"
+              eyebrow="Curated edits"
+              title="Browse by dress style"
+            />
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5 lg:grid-cols-3">
+              {dressStyles.map((style) => (
+                <Link
+                  key={style.label}
+                  to={style.to}
+                  className={`light-scope group relative min-h-[220px] overflow-hidden rounded-3xl bg-white md:min-h-[289px] ${style.span}`}
+                >
+                  <img
+                    src={style.image}
+                    alt=""
+                    className="absolute inset-0 size-full object-cover object-right transition-transform duration-700 ease-out-expo group-hover:scale-105"
+                  />
+                  <span className="absolute top-6 left-6 font-display text-3xl font-bold tracking-tight md:top-7 md:left-8 md:text-4xl">
+                    {style.label}
+                  </span>
+                  <span className="absolute bottom-5 left-6 inline-flex size-11 items-center justify-center rounded-full bg-ink text-white transition-transform duration-300 group-hover:rotate-45 md:left-8">
+                    <ArrowUpRight className="size-5" />
+                  </span>
+                </Link>
+              ))}
             </div>
           </div>
         </Container>
-      </div >
+      </section>
 
-      {/* OUR HAPPY CUSTOMERS */}
-
-      <div className="pb-[50px] md:py-[80px]">
+      {/* Perks */}
+      <section>
         <Container>
-          <h2 className="text-[32px] md:text-[48px] font-bold text-black mb-[24px] md:mb-[64px] leading-[36px]">OUR HAPPY CUSTOMERS</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {userComments.map((items, index) => {
-              return (
-                <div className="border border-black/10 px-5 py-8 rounded-[20px]" key={index}>
-                  <StarRating rating={items.rating} maxstars={5} showRating={false} />
-                  <h4 className="text-4 md:text-[20px] font-bold text-black mt-[15px] mb-3 ">{items.name}</h4>
-                  <p className="text-[14px] md:text-4">{items.comments}</p>
+          <div className="grid gap-4 md:grid-cols-3">
+            {perks.map(({ icon: Icon, title, text }) => (
+              <div key={title} className="card flex items-center gap-4 p-5">
+                <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-mist">
+                  <Icon className="size-5" />
+                </span>
+                <div>
+                  <p className="font-semibold">{title}</p>
+                  <p className="text-sm text-muted">{text}</p>
                 </div>
-              )
-            })}
-
+              </div>
+            ))}
           </div>
         </Container>
-      </div>
+      </section>
 
+      {/* Our happy customers */}
+      <section className="pt-20 md:pt-24">
+        <Container>
+          <SectionHeading eyebrow="Reviews" title="Our happy customers" />
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {userComments.map((items) => {
+              return (
+                <figure className="card flex flex-col p-7 transition-shadow duration-300 hover:shadow-float" key={items.name}>
+                  <StarRating rating={items.rating} maxstars={5} showRating={false} />
+                  <blockquote className="mt-5 flex-1 text-[15px] leading-relaxed text-ink/70">
+                    “{items.comments}”
+                  </blockquote>
+                  <figcaption className="mt-6 flex items-center gap-3 border-t border-line pt-5">
+                    <span className="flex size-10 items-center justify-center rounded-full bg-ink font-display text-sm font-bold text-white">
+                      {items.name.charAt(0)}
+                    </span>
+                    <span className="flex items-center gap-1.5 font-semibold">
+                      {items.name}
+                      <BadgeCheck className="size-4 fill-success text-snow" aria-label="Verified buyer" />
+                    </span>
+                  </figcaption>
+                </figure>
+              )
+            })}
+          </div>
+        </Container>
+      </section>
 
+      <Container>
+        <RecentlyViewed className="pt-20 md:pt-24" />
+      </Container>
     </>
   );
 };

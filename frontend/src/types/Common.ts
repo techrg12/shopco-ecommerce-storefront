@@ -28,6 +28,8 @@ export interface ButtonProps {
   type: React.ButtonHTMLAttributes<HTMLButtonElement>["type"];
   title: string | number | React.ReactNode;
   onClick?: (e: React.MouseEvent<HTMLButtonElement>) => void | string;
+  disabled?: boolean;
+  ariaLabel?: string;
 }
 
 export interface CustomDropdownProps {
@@ -38,6 +40,7 @@ export interface CustomDropdownProps {
 }
 
 export interface InputProps {
+  id?: string;
   name?: string;
   type?: string;
   className?: string;
@@ -89,4 +92,61 @@ export interface PageTransitionProps {
   children: ReactNode;
   className?: string;
   style?: React.CSSProperties
+}
+
+export interface SectionHeadingProps {
+  eyebrow?: string;
+  title: string;
+  description?: string;
+  action?: ReactNode;
+  align?: "left" | "center";
+  className?: string;
+}
+
+export interface BreadcrumbItem {
+  label: string;
+  to?: string;
+}
+
+export interface QuantityStepperProps {
+  value: number;
+  onDecrement: () => void;
+  onIncrement: () => void;
+  size?: "sm" | "md";
+}
+
+export interface PaginationProps {
+  page: number;
+  totalPages: number;
+  onPageChange: (page: number) => void;
+}
+
+export interface SortSelectProps {
+  value: string;
+  onChange: (value: string) => void;
+}
+
+export type Theme = "light" | "dark";
+
+export interface ThemeState {
+  theme: Theme;
+  toggleTheme: () => void;
+}
+
+export interface Address {
+  id: string;
+  label: string;
+  street: string;
+  city: string;
+  state: string;
+  zipCode: string;
+  country: string;
+}
+
+export interface AddressState {
+  addresses: Address[];
+  defaultAddressId: string | null;
+  addAddress: (address: Omit<Address, "id">) => void;
+  removeAddress: (id: string) => void;
+  setDefaultAddress: (id: string) => void;
 }

@@ -7,6 +7,9 @@ export interface Product {
   category?: string;
   description?: string;
   short_description?: string;
+  colors?: string[];
+  sizes?: string[];
+  dressStyle?: string;
 }
 
 export interface ProductCardProps {
@@ -35,6 +38,17 @@ export interface CartState {
     cartItem: CartProduct[];
     removeCartProduct: (id: number) => void;
     updateCartProductCount: (id: number, count: number) => void;
+    clearCart: () => void;
+    couponCode: string | null;
+    applyCoupon: (code: string) => void;
+    removeCoupon: () => void;
+}
+
+export interface CartTotals {
+  subTotal: number;
+  discount: number;
+  deliveryFee: number;
+  total: number;
 }
 
 export interface CartDataItems {
@@ -52,4 +66,51 @@ export interface BrandInfo {
   tagline: string;
   image: string;
   description: string;
+}
+export type SortOption = "popular" | "newest" | "price-low" | "price-high" | "rating";
+
+export interface ProductFilters {
+  query: string;
+  category: string;
+  style: string;
+  colors: string[];
+  sizes: string[];
+  minPrice: number | null;
+  maxPrice: number | null;
+  sort: SortOption;
+  page: number;
+}
+
+export interface OrderCustomer {
+  firstName: string;
+  lastName: string;
+  email: string;
+  address: string;
+  city: string;
+  zipCode: string;
+}
+
+export interface Order {
+  id: string;
+  createdAt: string;
+  items: CartProduct[];
+  totals: CartTotals;
+  couponCode: string | null;
+  customer: OrderCustomer;
+  status: "Processing" | "Shipped" | "Delivered";
+}
+
+export interface OrderState {
+  orders: Order[];
+  placeOrder: (order: Omit<Order, "id" | "createdAt" | "status">) => Order;
+}
+
+export interface WishlistState {
+  ids: number[];
+  toggleWishlist: (id: number) => boolean;
+}
+
+export interface RecentlyViewedState {
+  ids: number[];
+  addRecentlyViewed: (id: number) => void;
 }

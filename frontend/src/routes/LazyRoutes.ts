@@ -13,3 +13,6 @@ export const NewArrivals = lazy(() => import("../pages/NewArrivals/Index"));
 export const Brands = lazy(() => import("../pages/Brands/Index"));
 export const ContactUs = lazy(() => import("../pages/ContactUs/Index"));
 export const ComingSoon = lazy(() => import("../pages/ComingSoon/Index"));
+export const Profile = lazy(() => import("../pages/Account/Profile"));
+export const Wishlist = lazy(() => import("../pages/Wishlist/Index"));
+export const OrderConfirmation = lazy(() => import("../pages/OrderConfirmation/Index"));

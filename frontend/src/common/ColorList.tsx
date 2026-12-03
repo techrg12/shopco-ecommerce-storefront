@@ -13,7 +13,7 @@ const ColorList = ({
             value={value}
             checked={selectColor === items.value}
             onChange={handleColorChange}
-            className="hidden"
+            className="sr-only"
         />
     )
 }

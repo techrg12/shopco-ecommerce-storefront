@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import AuthBanner from "./AuthBanner";
+import AuthLayout from "./AuthLayout";
 import SocialLogin from "./SocialLogin";
 import ControlledInput from "../../common/ControlledInput";
 import { useForm } from "react-hook-form";
@@ -30,84 +30,61 @@ const Login = () => {
   };
 
   return (
-    <div className="flex min-h-screen w-full bg-white font-sans">
-      <div className="grid grid-cols-1 lg:grid-cols-12 w-full">
-        {/* Left Column: Image Banner (Sticky, full viewport height on desktop) */}
-        <AuthBanner usePage="login" />
+    <AuthLayout
+      usePage="login"
+      title="Welcome back"
+      subtitle="Please enter your credentials to access your account."
+    >
+      <SocialLogin usePage="login" />
 
-        {/* Right Column: Form Container */}
-        <div className="col-span-1 lg:col-span-7 flex flex-col justify-center items-center px-6 py-12 sm:px-12 md:px-20 lg:px-24 bg-white min-h-screen">
-          <div className="w-full max-w-[440px]">
-            {/* Header */}
-            <div className="mb-8">
-              <h1 className="text-3.5xl sm:text-4xl font-extrabold text-black tracking-tight mb-2.5">
-                Welcome Back
-              </h1>
-              <p className="text-neutral-500 text-sm sm:text-base leading-normal">
-                Please enter your credentials to access your account.
-              </p>
-            </div>
+      <form onSubmit={handleSubmit(onSubmit)} className="space-y-5" noValidate>
+        <ControlledInput
+          type="text"
+          name="email"
+          control={control}
+          label="Email address"
+          placeholder="you@example.com"
+          errors={errors}
+        />
+        <ControlledInput
+          type="password"
+          name="password"
+          control={control}
+          label="Password"
+          placeholder="Enter your password"
+          errors={errors}
+        />
 
-            {/* Social Logins (Rounded style matching Shop.co logo search style) */}
-            <SocialLogin usePage="login" />
-
-            {/* Form */}
-            <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
-              <ControlledInput
-                type="text"
-                name="email"
-                control={control}
-                label="Enter your email"
-                placeholder="email address"
-                errors={errors}
-              />
-              <ControlledInput
-                type="password"
-                name="password"
-                control={control}
-                label="Enter your password"
-                placeholder="password"
-                errors={errors}
-              />
-
-              {/* Remember Me & Forgot Password */}
-              <div className="flex items-center justify-between pt-1 px-1">
-                <ControlledCheckbox
-                  name="remember_me"
-                  control={control}
-                  label="Remember me"
-                  errors={errors}
-                />
-                <Link
-                  to="/forgot-password"
-                  className="text-sm font-semibold text-neutral-600 hover:text-black hover:underline transition-colors"
-                >
-                  Forgot Password?
-                </Link>
-              </div>
-
-              {/* Submit Button */}
-              <CustomButton
-                type="submit"
-                title="Sign In"
-                className="w-full py-4 bg-black hover:bg-neutral-800 text-white font-bold rounded-full transition-all duration-200 active:scale-[0.98] shadow-md hover:shadow-lg mt-6 cursor-pointer text-sm"
-              />
-            </form>
-
-            {/* Footer text */}
-            <p className="text-center text-sm text-neutral-600 mt-8">
-              Don't have an account?{" "}
-              <Link
-                to="/register"
-                className="text-black font-extrabold hover:underline transition-all"
-              >
-                Sign Up for Free
-              </Link>
-            </p>
-          </div>
+        {/* Remember Me & Forgot Password */}
+        <div className="flex items-center justify-between px-1">
+          <ControlledCheckbox
+            name="remember_me"
+            control={control}
+            label="Remember me"
+            errors={errors}
+          />
+          <Link
+            to="/forgot-password"
+            className="text-sm font-medium text-ink underline-offset-4 hover:underline"
+          >
+            Forgot password?
+          </Link>
         </div>
-      </div>
-    </div>
+
+        <CustomButton
+          type="submit"
+          title="Sign In"
+          className="btn btn-primary btn-lg mt-2 w-full"
+        />
+      </form>
+
+      <p className="mt-8 text-center text-sm text-muted">
+        Don't have an account?{" "}
+        <Link to="/register" className="font-semibold text-ink underline-offset-4 hover:underline">
+          Sign up for free
+        </Link>
+      </p>
+    </AuthLayout>
   );
 };
 

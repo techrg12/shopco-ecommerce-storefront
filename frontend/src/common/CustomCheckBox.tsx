@@ -14,9 +14,9 @@ const CustomCheckBox = ({
         name={name}
         checked={checked}
         onChange={onChange}
-        className="w-4 h-4 rounded border-neutral-300 text-black focus:ring-black accent-black cursor-pointer"
+        className="size-[18px] cursor-pointer rounded-md accent-ink"
       />
-      {error && <p className="text-red-500 text-sm">{error}</p>}
+      {error && <p className="text-[13px] text-accent">{error}</p>}
     </>
   );
 

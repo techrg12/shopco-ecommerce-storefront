@@ -3,7 +3,7 @@ import type { ContainerProps } from "../types/Common";
 const Container: React.FC<ContainerProps> = (props) => {
   const { children, className = "", style } = props;
   return (
-    <div style={style} className={`sm:max-w-[390px] md:max-w-[1440px] mx-auto w-full px-4 md:px-25 ${className}`}>
+    <div style={style} className={`mx-auto w-full max-w-[1320px] px-4 sm:px-6 lg:px-10 ${className}`}>
       {children}
     </div>
   );

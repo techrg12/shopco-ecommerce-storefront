@@ -1,68 +1,95 @@
-import mainbanner from "../../assets/images/mainbanner.svg";
+import { motion } from "framer-motion";
+import { ArrowRight, Sparkles } from "lucide-react";
+import mainbanner from "../../assets/images/mainbanner.png";
 import bannerModal from "../../assets/images/bannerModal.png";
 import Container from "../../common/Container";
 import CustomButton from "../../common/CustomButton";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+
+const stats = [
+  { value: "200+", label: "International Brands" },
+  { value: "2,000+", label: "High-Quality Products" },
+  { value: "30,000+", label: "Happy Customers" },
+];
 
 const Banner = () => {
   const navigate = useNavigate();
   return (
-    <div
-      className="bg-[#F2F0F1] flex flex-col min-h-[663px] justify-start lg:justify-center bg-contain bg-right-bottom bg-no-repeat pt-[40px] lg:pt-0"
-      style={{
-        backgroundImage: `url(${mainbanner})`,
-      }}
-    >
-      <Container>
-        <div className="max-w-[596px]">
-          <h1 className="text-[36px] leading-[34px] lg:leading-[64px]  lg:text-[64px] font-bold">
-            FIND CLOTHES THAT MATCHES YOUR STYLE
-          </h1>
-          <p className="text-[14px] leading-[20px] lg:leading-[22px] lg:text-[16px] mt-8">
+    <Container className="pt-4 md:pt-6">
+      <section className="light-scope relative overflow-hidden rounded-4xl bg-[#F2F0F1] lg:min-h-[620px]">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 hidden w-[58%] [mask-image:linear-gradient(to_right,transparent,black_22%)] lg:block">
+          <img
+            src={mainbanner}
+            alt=""
+            className="size-full object-cover object-[86%_100%]"
+          />
+        </div>
+        <div className="relative z-10 flex flex-col justify-center px-6 pt-10 pb-8 sm:px-10 lg:min-h-[620px] lg:max-w-[48%] lg:px-14 lg:py-16 xl:max-w-[600px]">
+          <motion.span
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            className="chip mb-6 w-fit border-black/5 bg-white/70 backdrop-blur"
+          >
+            <Sparkles className="size-3.5 text-accent" />
+            New season collection is live
+          </motion.span>
+
+          <motion.h1
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
+            className="display-title text-[44px] leading-[0.95] sm:text-6xl lg:text-[64px] xl:text-[72px]"
+          >
+            Find clothes that match your style
+          </motion.h1>
+
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
+            className="mt-6 max-w-md text-[15px] leading-relaxed text-ink/60 lg:text-base"
+          >
             Browse through our diverse range of meticulously crafted garments,
             designed to bring out your individuality and cater to your sense of
             style.
-          </p>
-          <CustomButton
-            className="mt-8 bg-black w-full lg:w-[210px] text-white px-13.5 rounded-[62px] py-4"
-            title="Shop Now"
-            type="button"
-            onClick={() => { navigate("/shop"); }}
-          />
-          <div className="flex gap-[30px] justify-center lg:justify-start lg:gap-16 mt-12 lg:flex-nowrap flex-wrap">
-            <div className="flex flex-col">
-              <span className="text-[24px] lg:text-[40px] font-bold text-black">200+</span>
-              <span className="mt-5 text-[12px] lg:text-[16px] whitespace-nowrap">
-                International Brands
-              </span>
-            </div>
-            {/* Vertical Divider 1 */}
-            <div className="h-13 w-[1px] bg-black/10  self-center shrink-0"></div>
-            <div className="flex flex-col">
-              <span className="text-[24px] lg:text-[40px] font-bold text-black">2,000+</span>
-              <span className="mt-5 text-[12px] lg:text-[16px] whitespace-nowrap">
-                High-Quality Products
-              </span>
-            </div>
-            {/* Vertical Divider 2 */}
-            <div className="hidden lg:block h-13 w-[1px] bg-black/10  self-center shrink-0"></div>
-            <div className="flex flex-col">
-              <span className="text-[24px] lg:text-[40px] font-bold text-black">30,000+</span>
-              <span className="mt-5 text-[12px] lg:text-[16px] whitespace-nowrap">
-                Happy Customers
-              </span>
-            </div>
-          </div>
-        </div>
+          </motion.p>
 
-      </Container>
-      <div className="block lg:hidden w-full h-full min-h-[448px] bg-center bg-cover bg-no-repeat"
-        style={{
-          backgroundImage: `url(${bannerModal})`,
-        }}
-      >
-      </div>
-    </div>
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
+            className="mt-8 flex flex-col gap-3 sm:flex-row"
+          >
+            <CustomButton
+              className="btn btn-primary btn-lg group"
+              title={<>Shop Now <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" /></>}
+              type="button"
+              onClick={() => { navigate("/shop"); }}
+            />
+            <Link to="/newarrivals" className="btn btn-lg border border-black/10 bg-white/60 backdrop-blur hover:bg-white">
+              New Arrivals
+            </Link>
+          </motion.div>
+
+          <motion.dl
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.8, delay: 0.3 }}
+            className="mt-12 grid grid-cols-3 gap-4 border-t border-black/10 pt-8"
+          >
+            {stats.map((stat) => (
+              <div key={stat.label}>
+                <dt className="sr-only">{stat.label}</dt>
+                <dd className="font-display text-2xl font-extrabold tracking-tight tabular-nums lg:text-[30px] xl:text-[38px]">{stat.value}</dd>
+                <dd className="mt-1 text-xs leading-snug text-ink/60 lg:text-sm">{stat.label}</dd>
+              </div>
+            ))}
+          </motion.dl>
+        </div>
+        <img src={bannerModal} alt="" aria-hidden="true" className="mx-auto block w-full max-w-md lg:hidden" />
+      </section>
+    </Container>
   );
 };
 

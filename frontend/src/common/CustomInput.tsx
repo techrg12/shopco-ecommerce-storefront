@@ -1,41 +1,51 @@
+import { useState } from "react";
+import { Eye, EyeOff, Search } from "lucide-react";
 import type { InputProps } from "../types/Common";
 
 const CustomInput = (props: InputProps) => {
-  const { name, type, className, onChange, placeholder, hasPreIcon, value, error } = props;
-  return (
-    <div className="inputfield relative">
-      {hasPreIcon && (
-        <span className="pre-icon absolute top-3.5 left-3 text-(--text) pointer-events-none">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            fill="none"
-            viewBox="0 0 24 24"
-            strokeWidth={1.5}
-            stroke="currentColor"
-            className="w-6 h-6"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"
-            />
-          </svg>
-        </span>
-      )}
-      <input
-        name={name}
-        type={type}
-        className={
-          className
-            ? className
-            : "border border-(--border) rounded-md px-3 py-2 w-full text-(--text) focus:outline-none focus:ring-2 focus:ring-(--accent) focus:border-(--accent)"
-        }
-        value={value}
-        onChange={onChange}
-        placeholder={placeholder}
-      />
+  const { id, name, type, className, onChange, placeholder, hasPreIcon, value, error } = props;
+  const [isPasswordVisible, setIsPasswordVisible] = useState(false);
+  const isPassword = type === "password";
+  const inputType = isPassword && isPasswordVisible ? "text" : type;
+  const errorId = error && name ? `${name}-error` : undefined;
 
-      {error && <p className="text-red-500 text-sm mt-1">{error}</p>}
+  return (
+    <div className="relative w-full">
+      <div className="relative">
+        {hasPreIcon && (
+          <Search
+            aria-hidden="true"
+            className="pointer-events-none absolute top-1/2 left-4 size-[18px] -translate-y-1/2 text-muted"
+          />
+        )}
+        <input
+          id={id}
+          name={name}
+          type={inputType}
+          className={`${className ? className : "field"} ${error ? "field-error" : ""} ${isPassword ? "pr-12" : ""}`}
+          value={value}
+          onChange={onChange}
+          placeholder={placeholder}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={errorId}
+        />
+        {isPassword && (
+          <button
+            type="button"
+            onClick={() => setIsPasswordVisible((visible) => !visible)}
+            className="absolute top-1/2 right-2 inline-flex size-9 -translate-y-1/2 items-center justify-center rounded-full text-muted transition-colors hover:bg-black/5 hover:text-ink"
+            aria-label={isPasswordVisible ? "Hide password" : "Show password"}
+          >
+            {isPasswordVisible ? <EyeOff className="size-[18px]" /> : <Eye className="size-[18px]" />}
+          </button>
+        )}
+      </div>
+
+      {error && (
+        <p id={errorId} className="mt-1.5 px-1 text-[13px] text-accent">
+          {error}
+        </p>
+      )}
     </div>
   );
 };

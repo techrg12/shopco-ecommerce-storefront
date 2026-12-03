@@ -10,7 +10,7 @@ const ControlledCheckbox = <T extends FieldValues>({
   ControlledInputProps<T>) => {
   return (
 
-    <label className="flex items-center gap-2 cursor-pointer group">
+    <label className="group flex cursor-pointer items-center gap-2.5">
       <Controller
         name={name}
         control={control}
@@ -24,7 +24,7 @@ const ControlledCheckbox = <T extends FieldValues>({
         )}
       />
       {label &&
-        <span className="text-sm font-medium text-neutral-600 group-hover:text-black transition-colors select-none">
+        <span className="text-sm text-muted transition-colors select-none group-hover:text-ink">
           {label}
         </span>
       }

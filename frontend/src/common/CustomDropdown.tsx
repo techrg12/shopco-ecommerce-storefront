@@ -1,15 +1,16 @@
+import { ChevronDown } from "lucide-react";
 import type { CustomDropdownProps } from "../types/Common";
 
 const CustomDropdown = (props: CustomDropdownProps) => {
   const { options, className, onchange, name } = props;
   return (
-    <>
+    <div className="relative">
       <select
         name={name}
         className={
           className
             ? className
-            : "border border-(--border) rounded-md px-3 py-2 w-full text-(--text) focus:outline-none focus:ring-2 focus:ring-(--accent) focus:border-(--accent)"
+            : "field appearance-none pr-10"
         }
         onChange={onchange}
       >
@@ -21,7 +22,8 @@ const CustomDropdown = (props: CustomDropdownProps) => {
           );
         })}
       </select>
-    </>
+      <ChevronDown aria-hidden="true" className="pointer-events-none absolute top-1/2 right-3.5 size-4 -translate-y-1/2 text-muted" />
+    </div>
   );
 };
 

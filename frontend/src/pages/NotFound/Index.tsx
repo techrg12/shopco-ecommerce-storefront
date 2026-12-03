@@ -1,32 +1,30 @@
+import { ArrowLeft, Search } from "lucide-react";
 import { Link } from "react-router-dom";
 import Container from "../../common/Container";
 
 const PageNotFound = () => {
   return (
-    <div>
-      <div className="p-24 flex justify-center items-center">
-        <Container >
-          <div className="max-w-[500px] mx-auto text-center flex flex-col justify-center">
-            <h1 className="text-[120px] font-bold">
-              404
-            </h1>
-            <h2 className="text-2xl font-bold uppercase mt-4 mb-2">
-              Page Not Found
-            </h2>
-            <p className="text-black/60 text-base mb-8">
-              Sorry, the page you are looking for doesn't exist or has been moved.
-            </p>
-            <Link
-              to="/"
-              className="bg-black text-white px-8 py-4 rounded-[62px] font-medium hover:bg-black/80 transition-all"
-            >
-              Back to Home
-            </Link>
-          </div>
-
-        </Container>
+    <Container className="pt-8">
+      <div className="flex flex-col items-center rounded-5xl bg-mist px-6 py-24 text-center md:py-32">
+        <p className="display-title bg-gradient-to-b from-ink to-ink/20 bg-clip-text text-[120px] leading-none text-transparent md:text-[180px]">
+          404
+        </p>
+        <h1 className="mt-6 font-display text-3xl font-bold tracking-tight">Page not found</h1>
+        <p className="mt-3 mb-10 max-w-sm text-[15px] text-muted">
+          Sorry, the page you are looking for doesn't exist or has been moved.
+        </p>
+        <div className="flex flex-col gap-3 sm:flex-row">
+          <Link to="/" className="btn btn-primary btn-lg">
+            <ArrowLeft className="size-4" />
+            Back to Home
+          </Link>
+          <Link to="/shop" className="btn btn-outline btn-lg">
+            <Search className="size-4" />
+            Browse the shop
+          </Link>
+        </div>
       </div>
-    </div>
+    </Container>
   );
 };
 
